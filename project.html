@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project - Alex Lin</title>
+<meta name="description" content="Alex Lin, developer. Telegram bots, automation, scrapers.">
+<meta name="theme-color" content="#0e0b16">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alex Lin">
+<meta property="og:title" content="Alex Lin - projects">
+<meta property="og:description" content="Telegram bots, automation, scrapers — and that's just the start.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"><span class="n1"></span><span class="n2"></span></div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html" aria-label="Alex Lin">
+      <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#mono"/></svg>
+    </a>
+    <nav class="nav" data-i18n-aria="nav.main" aria-label="Main menu">
+      <a href="index.html#about" data-i18n="nav.about">About</a>
+      <a href="index.html#projects" data-i18n="nav.projects">Projects</a>
+      <a href="index.html#devlog" data-i18n="nav.devlog">Devlog</a>
+      <a href="index.html#contacts" data-i18n="nav.contacts">Contacts</a>
+    </nav>
+    <button id="lang-toggle" class="lang" type="button" data-i18n="nav.lang" data-i18n-aria="nav.langLabel" aria-label="Переключить на русский">RU</button>
+  </div>
+</header>
+
+<main id="main" class="wrap project-main">
+  <p><a class="back mono" href="index.html#projects">‹ <span data-i18n="project.back">All projects</span></a></p>
+  <article id="project-page"></article>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span data-i18n="footer.copy">© Alex Lin, 2026</span>
+    <span class="foot-links">
+      <a href="https://t.me/LinProgEn" rel="noopener" target="_blank">Telegram</a>
+      <a href="https://github.com/AlexLinProg" rel="noopener" target="_blank">GitHub</a>
+    </span>
+  </div>
+</footer>
+
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="mono" viewBox="0 0 64 64">
+    <rect x="1" y="1" width="62" height="62" rx="15" fill="#17121f" stroke="#3b2d5c" stroke-width="2"/>
+    <path d="M12 46 L22 18 L32 46 M16.5 36 H27.5 M38 18 V46 H52" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<script src="assets/js/i18n.js"></script>
+<script src="data/projects.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/space.js"></script>
+</body>
+</html>
