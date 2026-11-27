@@ -1,0 +1,138 @@
+// Язык (localStorage важнее navigator.language) и сборка разделов из data/*.js.
+(function () {
+  var KEY = "lang";
+  var dict = window.I18N;
+  var PROJECTS = window.PROJECTS || [];
+  var DEVLOG = window.DEVLOG || [];
+  var lang;
+
+  function detect() {
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === "ru" || saved === "en") return saved;
+    var nav = (navigator.language || "en").toLowerCase();
+    return nav.indexOf("ru") === 0 ? "ru" : "en";
+  }
+
+  function t(key) { return dict[lang][key] != null ? dict[lang][key] : key; }
+
+  // Маленький помощник для DOM без innerHTML.
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "class") n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function chips(list) {
+    return el("ul", { class: "chips" }, list.map(function (s) { return el("li", { class: "chip", text: s }); }));
+  }
+  function ext(href, label, cls) {
+    return el("a", { href: href, class: cls || "", rel: "noopener", target: "_blank", text: label });
+  }
+
+  function formatDate(iso) {
+    var p = iso.split("-");
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    try {
+      return d.toLocaleDateString(lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
+    } catch (e) { return iso; }
+  }
+
+  function renderProjects() {
+    var box = document.getElementById("project-list");
+    if (!box) return;
+    box.textContent = "";
+    PROJECTS.forEach(function (p) {
+      var tx = p[lang];
+      var page = "project.html?p=" + encodeURIComponent(p.id);
+      box.appendChild(el("li", { class: "card project" }, [
+        el("h3", null, [el("a", { href: page, class: "stretch", text: p.name })]),
+        el("p", { text: tx.short }),
+        chips(p.stack),
+        el("div", { class: "card-links" }, [
+          el("span", { class: "more", "aria-hidden": "true", text: t("projects.more") + " ›" }),
+          ext(p.repo, t("projects.code") + " ↗", "code-link")
+        ])
+      ]));
+    });
+  }
+
+  function renderDevlog() {
+    var box = document.getElementById("devlog-list");
+    if (!box) return;
+    box.textContent = "";
+    DEVLOG.forEach(function (d) {
+      var tx = d[lang];
+      var body = [el("h3", { text: tx.title }), el("p", { text: tx.text })];
+      if (d.image) body.push(el("img", { src: d.image, alt: tx.imageAlt || tx.title, loading: "lazy" }));
+      if (d.link) body.push(ext(d.link, tx.linkText || d.link));
+      box.appendChild(el("li", { class: "log" }, [
+        el("time", { class: "log-date mono", datetime: d.date, text: formatDate(d.date) }),
+        el("div", { class: "log-body" }, body)
+      ]));
+    });
+  }
+
+  function renderProjectPage() {
+    var box = document.getElementById("project-page");
+    if (!box) return;
+    var m = /[?&]p=([^&#]+)/.exec(location.search);
+    var id = m ? decodeURIComponent(m[1]) : "";
+    var p = PROJECTS.filter(function (x) { return x.id === id; })[0];
+    box.textContent = "";
+    if (!p) {
+      box.appendChild(el("p", { class: "lead", text: t("project.notFound") }));
+      return;
+    }
+    var tx = p[lang];
+    document.title = p.name + " - Alex Lin";
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", tx.short);
+
+    var shots = el("div", { class: "shots" });
+    if (p.shots && p.shots.length) {
+      p.shots.forEach(function (src, i) {
+        shots.appendChild(el("img", { src: src, alt: t("project.shotAlt") + " " + (i + 1) + ": " + p.name, loading: "lazy", class: "shot" }));
+      });
+    } else {
+      for (var i = 0; i < 3; i++) shots.appendChild(el("div", { class: "shot shot-empty mono", text: t("project.shotSoon") }));
+    }
+
+    box.appendChild(el("p", { class: "hello mono", text: "> cat " + p.id + ".md" }));
+    box.appendChild(el("h1", { class: "page-title", text: p.name }));
+    box.appendChild(el("p", { class: "lead", text: tx.about }));
+    box.appendChild(el("h2", { class: "h-sub", text: t("project.features") }));
+    box.appendChild(el("ul", { class: "features" }, tx.features.map(function (f) { return el("li", { text: f }); })));
+    box.appendChild(el("h2", { class: "h-sub", text: t("project.shots") }));
+    box.appendChild(shots);
+    box.appendChild(el("h2", { class: "h-sub", text: t("project.stack") }));
+    box.appendChild(chips(p.stack));
+    box.appendChild(el("p", { class: "btns" }, [ext(p.repo, t("project.code") + " ↗", "btn btn-primary")]));
+  }
+
+  function apply(newLang) {
+    lang = newLang;
+    document.documentElement.lang = lang;
+    document.title = t("meta.title");
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", t("meta.description"));
+    document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (n) { n.setAttribute("aria-label", t(n.getAttribute("data-i18n-aria"))); });
+    renderProjects();
+    renderDevlog();
+    renderProjectPage();
+  }
+
+  apply(detect());
+
+  var btn = document.getElementById("lang-toggle");
+  if (btn) btn.addEventListener("click", function () {
+    var next = lang === "ru" ? "en" : "ru";
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    apply(next);
+  });
+})();
