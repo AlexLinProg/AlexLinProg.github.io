@@ -49,7 +49,8 @@ window.I18N = {
     "project.stack": "Stack",
     "project.code": "View code on GitHub",
     "project.notFound": "Project not found.",
-    "project.shotAlt": "Screenshot"
+    "project.shotAlt": "Screenshot",
+    "project.close": "Close"
   },
   ru: {
     "meta.title": "Alex Lin - разработчик",
@@ -99,6 +100,7 @@ window.I18N = {
     "project.stack": "Стек",
     "project.code": "Смотреть код на GitHub",
     "project.notFound": "Проект не найден.",
-    "project.shotAlt": "Скриншот"
+    "project.shotAlt": "Скриншот",
+    "project.close": "Закрыть"
   }
 };

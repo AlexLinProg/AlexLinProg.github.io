@@ -77,6 +77,30 @@
     });
   }
 
+  // Скрин крупно поверх страницы. Закрывается кликом, Esc или крестиком.
+  var viewer;
+  function openShot(src, alt) {
+    if (!viewer || typeof viewer.showModal !== "function") {
+      viewer = document.createElement("dialog");
+      if (typeof viewer.showModal !== "function") { window.open(src, "_blank"); return; }
+      viewer.className = "viewer";
+      viewer.appendChild(el("button", { type: "button", class: "viewer-close" }));
+      viewer.appendChild(el("img", { class: "viewer-img" }));
+      viewer.addEventListener("click", function () { viewer.close(); });
+      viewer.addEventListener("close", function () { viewer.querySelector("img").removeAttribute("src"); });
+      document.body.appendChild(viewer);
+    }
+    var btn = viewer.querySelector("button");
+    btn.textContent = "×";
+    btn.setAttribute("aria-label", t("project.close"));
+    var img = viewer.querySelector("img");
+    img.src = src;
+    img.alt = alt;
+    viewer.showModal();
+    viewer.scrollTop = 0;
+    viewer.scrollLeft = 0;
+  }
+
   function renderProjectPage() {
     var box = document.getElementById("project-page");
     if (!box) return;
@@ -98,7 +122,15 @@
     if (list.length) {
       list.forEach(function (src, i) {
         var alt = t("project.shotAlt") + " " + (i + 1) + ": " + p.name;
-        shots.appendChild(el("img", { src: src, alt: alt, loading: "lazy", class: "shot" }));
+        var a = el("a", { href: src, class: "shot-link", target: "_blank" }, [
+          el("img", { src: src, alt: alt, loading: "lazy", class: "shot" })
+        ]);
+        a.addEventListener("click", function (e) {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+          e.preventDefault();
+          openShot(src, alt);
+        });
+        shots.appendChild(a);
       });
     } else {
       for (var i = 0; i < 3; i++) shots.appendChild(el("div", { class: "shot shot-empty mono", text: t("project.shotSoon") }));
