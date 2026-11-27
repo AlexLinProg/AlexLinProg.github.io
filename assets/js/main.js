@@ -79,7 +79,7 @@
 
   // Скрин крупно поверх страницы. Закрывается кликом, Esc или крестиком.
   var viewer;
-  function openShot(src, alt) {
+  function openShot(src, alt, wide) {
     if (!viewer || typeof viewer.showModal !== "function") {
       viewer = document.createElement("dialog");
       if (typeof viewer.showModal !== "function") { window.open(src, "_blank"); return; }
@@ -96,6 +96,7 @@
     var img = viewer.querySelector("img");
     img.src = src;
     img.alt = alt;
+    viewer.classList.toggle("viewer-wide", !!wide);
     viewer.showModal();
     viewer.scrollTop = 0;
     viewer.scrollLeft = 0;
@@ -117,8 +118,9 @@
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute("content", tx.short);
 
-    var list = p.shots || [];
-    var shots = el("div", { class: "shots" });
+    // У языка может быть свой набор скринов, иначе общий.
+    var list = tx.shots && tx.shots.length ? tx.shots : (p.shots || []);
+    var shots = el("div", { class: "shots" + (p.wideShots ? " shots-wide" : "") });
     if (list.length) {
       list.forEach(function (src, i) {
         var alt = t("project.shotAlt") + " " + (i + 1) + ": " + p.name;
@@ -128,7 +130,7 @@
         a.addEventListener("click", function (e) {
           if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
           e.preventDefault();
-          openShot(src, alt);
+          openShot(src, alt, p.wideShots);
         });
         shots.appendChild(a);
       });

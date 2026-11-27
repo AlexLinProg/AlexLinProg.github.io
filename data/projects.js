@@ -1,5 +1,6 @@
 // Проекты. Добавить проект = добавить объект в массив (порядок = порядок на сайте).
 // id — часть адреса страницы: project.html?p=<id>. shots — пути к картинкам (webp); пусто = заглушки.
+// ru.shots / en.shots — свой набор на язык (важнее общего). wideShots — широкие скрины, крупная раскладка.
 window.PROJECTS = [
   {
     id: "subscription-bot",
@@ -44,7 +45,14 @@ window.PROJECTS = [
     repo: "https://github.com/AlexLinProg/Multi-Channel-Content-Repurposer",
     stack: ["Python", "yt-dlp", "faster-whisper", "OpenAI API", "rich"],
     shots: [],
+    wideShots: true,
     ru: {
+      shots: [
+        "assets/shots/content-repurposer-ru-1.webp",
+        "assets/shots/content-repurposer-ru-2.webp",
+        "assets/shots/content-repurposer-ru-3.webp",
+        "assets/shots/content-repurposer-ru-4.webp"
+      ],
       short: "Из ссылки на YouTube делает готовые посты: тред, пост для LinkedIn и статью.",
       about: "Даёшь ссылку на видео, получаешь готовый текст для публикации. Скрипт берёт субтитры с YouTube, а если их нет, сам распознаёт речь. Потом по расшифровке пишет посты под разные площадки.",
       features: [
@@ -57,6 +65,12 @@ window.PROJECTS = [
       ]
     },
     en: {
+      shots: [
+        "assets/shots/content-repurposer-en-1.webp",
+        "assets/shots/content-repurposer-en-2.webp",
+        "assets/shots/content-repurposer-en-3.webp",
+        "assets/shots/content-repurposer-en-4.webp"
+      ],
       short: "Turns a YouTube link into ready posts: a thread, a LinkedIn post and a blog article.",
       about: "Give it a video link and get text ready to post. The script takes subtitles from YouTube. If there are none, it turns the speech into text by itself. Then it writes posts for different platforms.",
       features: [
