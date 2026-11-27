@@ -6,7 +6,11 @@ window.PROJECTS = [
     name: "TG-Subscription-Bot",
     repo: "https://github.com/AlexLinProg/TG-Subscription-Bot",
     stack: ["Python", "aiogram 3", "aiosqlite", "Telegram Stars", "YooKassa", "Crypto Pay", "pytest"],
-    shots: [],
+    shots: [
+      "assets/shots/subscription-bot-1.webp",
+      "assets/shots/subscription-bot-2.webp",
+      "assets/shots/subscription-bot-3.webp"
+    ],
     ru: {
       short: "Платная подписка на закрытый канал: оплата, личная ссылка, напоминания и автоудаление.",
       about: "Бот продаёт доступ в приватный канал. Человек выбирает срок, платит и получает личную ссылку. Когда подписка заканчивается, бот сам убирает его из канала. Сделал, чтобы не следить руками, кто сколько оплатил.",
@@ -70,7 +74,14 @@ window.PROJECTS = [
     name: "TGrp_bot",
     repo: "https://github.com/AlexLinProg/TGrp_bot",
     stack: ["Python", "aiogram 3", "SQLite", "APScheduler", "FSM"],
-    shots: [],
+    shots: [
+      "assets/shots/rp-community-bot-1.webp",
+      "assets/shots/rp-community-bot-2.webp",
+      "assets/shots/rp-community-bot-3.webp",
+      "assets/shots/rp-community-bot-4.webp",
+      "assets/shots/rp-community-bot-5.webp",
+      "assets/shots/rp-community-bot-6.webp"
+    ],
     ru: {
       short: "Бот для ролевого сообщества: анкеты, модерация, поддержка и голосование за админов.",
       about: "Бот помогает вести ролевой чат. Новички заполняют анкету прямо в боте, админы проверяют её и принимают или отклоняют. Ещё в нём есть обращения в поддержку и ежемесячное голосование за работу администрации.",
@@ -101,7 +112,11 @@ window.PROJECTS = [
     name: "TG-support-bot",
     repo: "https://github.com/AlexLinProg/TG-support-bot",
     stack: ["Python", "aiogram 3", "asyncio", "FSM", "Middleware"],
-    shots: [],
+    shots: [
+      "assets/shots/support-bot-1.webp",
+      "assets/shots/support-bot-2.webp",
+      "assets/shots/support-bot-3.webp"
+    ],
     ru: {
       short: "Связь участников сообщества с админами: меню, обращения, ответы и бан.",
       about: "Бот-посредник между участниками и администрацией. Человек пишет боту, сообщение приходит в админскую группу, админ отвечает реплаем, и ответ уходит человеку в личку.",
@@ -130,7 +145,11 @@ window.PROJECTS = [
     name: "TG-Watermark-Bot",
     repo: "https://github.com/AlexLinProg/TG-Watermark-Bot",
     stack: ["Python", "python-telegram-bot", "Pillow", "SQLite"],
-    shots: [],
+    shots: [
+      "assets/shots/watermark-bot-1.webp",
+      "assets/shots/watermark-bot-2.webp",
+      "assets/shots/watermark-bot-3.webp"
+    ],
     ru: {
       short: "Ставит текстовый водяной знак на фото, настройки прямо в Telegram.",
       about: "Отправляешь боту фото и текст, получаешь фото с водяным знаком. Размер, прозрачность, цвет и угол настраиваются в боте и запоминаются для каждого пользователя.",

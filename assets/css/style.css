@@ -220,7 +220,7 @@ h3 { font-size: 18px; font-weight: 800; line-height: 1.3; margin: 0 0 8px; }
 .features li { position: relative; padding-left: 22px; margin-bottom: 8px; color: var(--soft); max-width: 680px; }
 .features li::before { content: "›"; position: absolute; left: 4px; color: var(--accent); font-family: var(--mono); }
 .shots { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 720px; }
-.shot { border-radius: 14px; border: 1px solid var(--line); }
+.shot { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); }
 .shot-empty {
   aspect-ratio: 9 / 16; max-height: 360px;
   display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px;

@@ -93,10 +93,12 @@
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute("content", tx.short);
 
+    var list = p.shots || [];
     var shots = el("div", { class: "shots" });
-    if (p.shots && p.shots.length) {
-      p.shots.forEach(function (src, i) {
-        shots.appendChild(el("img", { src: src, alt: t("project.shotAlt") + " " + (i + 1) + ": " + p.name, loading: "lazy", class: "shot" }));
+    if (list.length) {
+      list.forEach(function (src, i) {
+        var alt = t("project.shotAlt") + " " + (i + 1) + ": " + p.name;
+        shots.appendChild(el("img", { src: src, alt: alt, loading: "lazy", class: "shot" }));
       });
     } else {
       for (var i = 0; i < 3; i++) shots.appendChild(el("div", { class: "shot shot-empty mono", text: t("project.shotSoon") }));
