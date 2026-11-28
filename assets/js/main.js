@@ -4,6 +4,10 @@
   var dict = window.I18N;
   var PROJECTS = window.PROJECTS || [];
   var DEVLOG = window.DEVLOG || [];
+  var REVIEWS = window.REVIEWS || [];
+  var BOT = "https://t.me/AlexLinReviewsBot";
+  var REVIEWS_STEP = 4;
+  var reviewsShown = REVIEWS_STEP;
   var lang;
 
   function detect() {
@@ -61,20 +65,139 @@
     });
   }
 
+  // Данные приходят от PAI: ссылки только https, картинки только из assets/devlog/.
+  function safeUrl(u) { return typeof u === "string" && /^https:\/\/[^\s"'<>]+$/.test(u) ? u : ""; }
+  function safeImage(u) { return typeof u === "string" && /^assets\/devlog\/[\w.-]+\.(webp|png|jpe?g)$/i.test(u) ? u : ""; }
+
+  // Картинка-ссылка, которая открывается крупно (как скрины на странице проекта).
+  function zoomable(src, alt, cls, wide) {
+    var a = el("a", { href: src, class: "shot-link " + (cls || ""), target: "_blank" }, [
+      el("img", { src: src, alt: alt, loading: "lazy", class: "shot" })
+    ]);
+    a.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      openShot(src, alt, wide);
+    });
+    return a;
+  }
+
   function renderDevlog() {
     var box = document.getElementById("devlog-list");
     if (!box) return;
     box.textContent = "";
     DEVLOG.forEach(function (d) {
-      var tx = d[lang];
-      var body = [el("h3", { text: tx.title }), el("p", { text: tx.text })];
-      if (d.image) body.push(el("img", { src: d.image, alt: tx.imageAlt || tx.title, loading: "lazy" }));
-      if (d.link) body.push(ext(d.link, tx.linkText || d.link));
+      var tx = d[lang] || d.en || d.ru || {};
+      var title = tx.title || "";
+      var body = [el("h3", { text: title })];
+      if (tx.text) body.push(el("p", { text: tx.text }));
+      var img = safeImage(d.image);
+      if (img) body.push(zoomable(img, title, "log-img"));
+      var links = [];
+      var href = safeUrl(d.link);
+      if (href) links.push(ext(href, t("devlog.link") + " ↗"));
+      var proj = d.project && PROJECTS.filter(function (x) { return x.id === d.project; })[0];
+      if (proj) links.push(el("a", { href: "project.html?p=" + encodeURIComponent(proj.id), text: t("devlog.project") + ": " + proj.name + " ›" }));
+      if (links.length) body.push(el("p", { class: "log-links" }, links));
+      var head = [el("time", { class: "mono", datetime: d.date, text: formatDate(d.date) })];
+      if (dict[lang]["devlog.kind." + d.kind]) head.push(el("span", { class: "log-kind mono", text: t("devlog.kind." + d.kind) }));
       box.appendChild(el("li", { class: "log" }, [
-        el("time", { class: "log-date mono", datetime: d.date, text: formatDate(d.date) }),
+        el("div", { class: "log-date mono" }, head),
         el("div", { class: "log-body" }, body)
       ]));
     });
+  }
+
+  // ---------- Отзывы ----------
+  function plural(n, forms) {
+    if (lang !== "ru") return n === 1 ? forms[0] : forms[1];
+    var m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return forms[0];
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return forms[1];
+    return forms[2];
+  }
+  function stars(r) {
+    var s = el("span", { class: "stars", role: "img", "aria-label": t("reviews.rating").replace("{n}", r) });
+    for (var i = 1; i <= 5; i++) s.appendChild(el("span", { class: i <= r ? "on" : "off", "aria-hidden": "true", text: "★" }));
+    return s;
+  }
+  function askUrl(r) {
+    if (r.contact === "public" && typeof r.tg === "string" && /^[A-Za-z0-9_]{4,32}$/.test(r.tg)) return "https://t.me/" + r.tg;
+    if (r.contact === "bot" && /^\d+$/.test(String(r.id))) return BOT + "?start=ask_" + r.id;
+    return "";
+  }
+
+  function reviewCard(r) {
+    var rl = r.lang === "ru" ? "ru" : "en";
+    var who = [el("b", { class: "rv-name", text: r.name || "" })];
+    if (r.company) who.push(el("span", { class: "rv-company", text: r.company }));
+    var top = el("div", { class: "rv-top" }, [
+      stars(r.rating),
+      el("time", { class: "mono rv-date", datetime: r.date, text: formatDate(r.date) })
+    ]);
+    var facts = el("dl", { class: "rv-facts" });
+    [["service", r.service], ["work", r.work], ["period", r.period], ["cost", r.cost]].forEach(function (f) {
+      if (!f[1]) return;
+      facts.appendChild(el("div", null, [
+        el("dt", { text: t("reviews.f." + f[0]) }),
+        el("dd", { lang: rl, text: f[1] })
+      ]));
+    });
+    var card = el("li", { class: "card review" }, [
+      top,
+      el("p", { class: "rv-who", lang: rl }, who),
+      facts,
+      el("blockquote", { class: "rv-text", lang: rl, text: r.text || "" })
+    ]);
+    var link = safeUrl(r.link);
+    if (link) card.appendChild(el("p", { class: "rv-link" }, [ext(link, t("reviews.result") + " ↗")]));
+    if (r.reply && r.reply.text) {
+      card.appendChild(el("div", { class: "rv-reply" }, [
+        el("p", { class: "rv-reply-h mono" }, [
+          el("span", { text: t("reviews.reply") }),
+          r.reply.date ? el("time", { datetime: r.reply.date, text: " · " + formatDate(r.reply.date) }) : null
+        ]),
+        el("p", { text: r.reply.text })
+      ]));
+    }
+    var ask = askUrl(r);
+    if (ask) {
+      card.appendChild(el("div", { class: "rv-ask" }, [
+        el("span", { class: "rv-ok", text: "✔ " + t("reviews.ready") }),
+        ext(ask, t("reviews.ask") + " ↗", "btn btn-ghost btn-sm")
+      ]));
+    }
+    return card;
+  }
+
+  function renderReviews() {
+    var box = document.getElementById("review-list");
+    if (!box) return;
+    var sum = document.getElementById("review-summary");
+    var more = document.getElementById("review-more");
+    var list = REVIEWS.filter(function (r) { return r && r.rating >= 1 && r.rating <= 5; });
+    box.textContent = "";
+    sum.textContent = "";
+    more.hidden = true;
+    // пустой список: вместо полоски с кнопкой и подписи — одна карточка с приглашением
+    document.getElementById("review-bar").hidden = !list.length;
+    document.getElementById("review-lead").hidden = !list.length;
+    if (!list.length) {
+      box.appendChild(el("li", { class: "card review-empty" }, [
+        el("p", { text: t("reviews.empty") }),
+        ext(BOT + "?start=review", t("reviews.leave"), "btn btn-primary")
+      ]));
+      return;
+    }
+    var avg = list.reduce(function (a, r) { return a + r.rating; }, 0) / list.length;
+    var avgText = (Math.round(avg * 10) / 10).toLocaleString(lang === "ru" ? "ru-RU" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    sum.appendChild(el("span", { class: "rv-avg", text: "★ " + avgText }));
+    sum.appendChild(el("span", { class: "rv-count", text: list.length + " " + plural(list.length, t("reviews.count").split("|")) }));
+    list.slice(0, reviewsShown).forEach(function (r) { box.appendChild(reviewCard(r)); });
+    if (list.length > reviewsShown) {
+      more.hidden = false;
+      more.textContent = t("reviews.more") + " (" + (list.length - reviewsShown) + ")";
+    }
   }
 
   // Скрин крупно поверх страницы. Закрывается кликом, Esc или крестиком.
@@ -124,14 +247,7 @@
     if (list.length) {
       list.forEach(function (src, i) {
         var alt = t("project.shotAlt") + " " + (i + 1) + ": " + p.name;
-        var a = el("a", { href: src, class: "shot-link", target: "_blank" }, [
-          el("img", { src: src, alt: alt, loading: "lazy", class: "shot" })
-        ]);
-        a.addEventListener("click", function (e) {
-          if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
-          e.preventDefault();
-          openShot(src, alt, p.wideShots);
-        });
+        var a = zoomable(src, alt, "", p.wideShots);
         shots.appendChild(a);
       });
     } else {
@@ -160,10 +276,21 @@
     document.querySelectorAll("[data-i18n-aria]").forEach(function (n) { n.setAttribute("aria-label", t(n.getAttribute("data-i18n-aria"))); });
     renderProjects();
     renderDevlog();
+    renderReviews();
     renderProjectPage();
   }
 
   apply(detect());
+
+  var moreBtn = document.getElementById("review-more");
+  if (moreBtn) moreBtn.addEventListener("click", function () {
+    var first = document.querySelectorAll("#review-list > li").length;
+    reviewsShown += REVIEWS_STEP;
+    renderReviews();
+    // фокус на первый новый отзыв, чтобы с клавиатуры не прыгать к началу
+    var next = document.querySelectorAll("#review-list > li")[first];
+    if (next) { next.setAttribute("tabindex", "-1"); next.focus({ preventScroll: false }); }
+  });
 
   var btn = document.getElementById("lang-toggle");
   if (btn) btn.addEventListener("click", function () {

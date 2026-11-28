@@ -33,6 +33,7 @@
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#projects" data-i18n="nav.projects">Projects</a>
       <a href="#devlog" data-i18n="nav.devlog">Devlog</a>
+      <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
       <a href="#contacts" data-i18n="nav.contacts">Contacts</a>
     </nav>
     <button id="lang-toggle" class="lang" type="button" data-i18n="nav.lang" data-i18n-aria="nav.langLabel" aria-label="Переключить на русский">RU</button>
@@ -124,9 +125,33 @@
     </div>
   </section>
 
-  <section id="contacts" class="section" aria-labelledby="contacts-h">
+  <section id="reviews" class="section" aria-labelledby="reviews-h">
     <div class="wrap">
       <p class="kicker mono">// 05</p>
+      <h2 id="reviews-h" data-i18n="reviews.title">Reviews</h2>
+      <p id="review-lead" class="lead" data-i18n="reviews.lead"></p>
+      <div id="review-bar" class="rv-bar">
+        <p id="review-summary" class="rv-summary"></p>
+        <a class="btn btn-primary" href="https://t.me/AlexLinReviewsBot?start=review" rel="noopener" target="_blank" data-i18n="reviews.leave">Leave a review</a>
+      </div>
+      <ul id="review-list" class="reviews"></ul>
+      <p class="rv-more-wrap"><button id="review-more" class="btn btn-ghost" type="button" hidden></button></p>
+      <div class="card rv-how">
+        <h3 data-i18n="reviews.how">How reviews work</h3>
+        <ul class="features">
+          <li data-i18n="reviews.how1"></li>
+          <li data-i18n="reviews.how2"></li>
+          <li data-i18n="reviews.how3"></li>
+          <li data-i18n="reviews.how4"></li>
+          <li data-i18n="reviews.how5"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" class="section" aria-labelledby="contacts-h">
+    <div class="wrap">
+      <p class="kicker mono">// 06</p>
       <h2 id="contacts-h" data-i18n="contacts.title">Contacts</h2>
       <p class="lead" data-i18n="contacts.text"></p>
       <div class="contacts">
@@ -169,6 +194,7 @@
 <script src="assets/js/i18n.js"></script>
 <script src="data/projects.js"></script>
 <script src="data/devlog.js"></script>
+<script src="data/reviews.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/space.js"></script>
 <script src="assets/js/stats.js"></script>
