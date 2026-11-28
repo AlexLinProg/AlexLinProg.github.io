@@ -2,9 +2,12 @@
 (function () {
   var KEY = "lang";
   var dict = window.I18N;
-  var PROJECTS = window.PROJECTS || [];
-  var DEVLOG = window.DEVLOG || [];
-  var REVIEWS = window.REVIEWS || [];
+  if (!dict) return;
+  // Битый или пустой data/*.js не должен ронять страницу: берём только массивы.
+  function arr(v) { return Array.isArray(v) ? v : []; }
+  var PROJECTS = arr(window.PROJECTS);
+  var DEVLOG = arr(window.DEVLOG);
+  var REVIEWS = arr(window.REVIEWS);
   var BOT = "https://t.me/AlexLinReviewsBot";
   var REVIEWS_STEP = 4;
   var reviewsShown = REVIEWS_STEP;
@@ -24,6 +27,7 @@
   function el(tag, attrs, children) {
     var n = document.createElement(tag);
     if (attrs) for (var k in attrs) {
+      if (attrs[k] == null) continue;
       if (k === "text") n.textContent = attrs[k];
       else if (k === "class") n.className = attrs[k];
       else n.setAttribute(k, attrs[k]);
@@ -38,9 +42,22 @@
     return el("a", { href: href, class: cls || "", rel: "noopener", target: "_blank", text: label });
   }
 
+  // Текст из данных: только строка или число, остальное (объекты, null) не выводим.
+  function str(v) { return typeof v === "string" ? v : typeof v === "number" ? String(v) : ""; }
+  function validDate(iso) { return typeof iso === "string" && /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : null; }
+
+  // Одна битая запись не должна ломать весь список.
+  function each(list, fn) {
+    list.forEach(function (x) {
+      try { fn(x); } catch (e) { if (window.console) console.warn("skip item", e); }
+    });
+  }
+
   function formatDate(iso) {
+    if (!validDate(iso)) return "";
     var p = iso.split("-");
     var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (isNaN(d.getTime())) return iso;
     try {
       return d.toLocaleDateString(lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
     } catch (e) { return iso; }
@@ -50,7 +67,7 @@
     var box = document.getElementById("project-list");
     if (!box) return;
     box.textContent = "";
-    PROJECTS.forEach(function (p) {
+    each(PROJECTS, function (p) {
       var tx = p[lang];
       var page = "project.html?p=" + encodeURIComponent(p.id);
       box.appendChild(el("li", { class: "card project" }, [
@@ -86,21 +103,24 @@
     var box = document.getElementById("devlog-list");
     if (!box) return;
     box.textContent = "";
-    DEVLOG.forEach(function (d) {
+    each(DEVLOG, function (d) {
+      if (!d || typeof d !== "object") return;
       var tx = d[lang] || d.en || d.ru || {};
-      var title = tx.title || "";
+      var title = str(tx.title);
+      var text = str(tx.text);
+      if (!title) return;
       var body = [el("h3", { text: title })];
-      if (tx.text) body.push(el("p", { text: tx.text }));
+      if (text) body.push(el("p", { text: text }));
       var img = safeImage(d.image);
       if (img) body.push(zoomable(img, title, "log-img"));
       var links = [];
       var href = safeUrl(d.link);
       if (href) links.push(ext(href, t("devlog.link") + " ↗"));
-      var proj = d.project && PROJECTS.filter(function (x) { return x.id === d.project; })[0];
+      var proj = typeof d.project === "string" && PROJECTS.filter(function (x) { return x.id === d.project; })[0];
       if (proj) links.push(el("a", { href: "project.html?p=" + encodeURIComponent(proj.id), text: t("devlog.project") + ": " + proj.name + " ›" }));
       if (links.length) body.push(el("p", { class: "log-links" }, links));
-      var head = [el("time", { class: "mono", datetime: d.date, text: formatDate(d.date) })];
-      if (dict[lang]["devlog.kind." + d.kind]) head.push(el("span", { class: "log-kind mono", text: t("devlog.kind." + d.kind) }));
+      var head = [el("time", { class: "mono", datetime: validDate(d.date), text: formatDate(d.date) })];
+      if (typeof d.kind === "string" && /^(order|personal|news)$/.test(d.kind)) head.push(el("span", { class: "log-kind mono", text: t("devlog.kind." + d.kind) }));
       box.appendChild(el("li", { class: "log" }, [
         el("div", { class: "log-date mono" }, head),
         el("div", { class: "log-body" }, body)
@@ -121,6 +141,10 @@
     for (var i = 1; i <= 5; i++) s.appendChild(el("span", { class: i <= r ? "on" : "off", "aria-hidden": "true", text: "★" }));
     return s;
   }
+  function rating(r) {
+    var n = Number(r && r.rating);
+    return n >= 1 && n <= 5 && n % 1 === 0 ? n : 0;
+  }
   function askUrl(r) {
     if (r.contact === "public" && typeof r.tg === "string" && /^[A-Za-z0-9_]{4,32}$/.test(r.tg)) return "https://t.me/" + r.tg;
     if (r.contact === "bot" && /^\d+$/.test(String(r.id))) return BOT + "?start=ask_" + r.id;
@@ -129,14 +153,14 @@
 
   function reviewCard(r) {
     var rl = r.lang === "ru" ? "ru" : "en";
-    var who = [el("b", { class: "rv-name", text: r.name || "" })];
-    if (r.company) who.push(el("span", { class: "rv-company", text: r.company }));
+    var who = [el("b", { class: "rv-name", text: str(r.name) })];
+    if (str(r.company)) who.push(el("span", { class: "rv-company", text: str(r.company) }));
     var top = el("div", { class: "rv-top" }, [
-      stars(r.rating),
-      el("time", { class: "mono rv-date", datetime: r.date, text: formatDate(r.date) })
+      stars(rating(r)),
+      el("time", { class: "mono rv-date", datetime: validDate(r.date), text: formatDate(r.date) })
     ]);
     var facts = el("dl", { class: "rv-facts" });
-    [["service", r.service], ["work", r.work], ["period", r.period], ["cost", r.cost]].forEach(function (f) {
+    [["service", str(r.service)], ["work", str(r.work)], ["period", str(r.period)], ["cost", str(r.cost)]].forEach(function (f) {
       if (!f[1]) return;
       facts.appendChild(el("div", null, [
         el("dt", { text: t("reviews.f." + f[0]) }),
@@ -147,17 +171,17 @@
       top,
       el("p", { class: "rv-who", lang: rl }, who),
       facts,
-      el("blockquote", { class: "rv-text", lang: rl, text: r.text || "" })
+      str(r.text) ? el("blockquote", { class: "rv-text", lang: rl, text: str(r.text) }) : null
     ]);
     var link = safeUrl(r.link);
     if (link) card.appendChild(el("p", { class: "rv-link" }, [ext(link, t("reviews.result") + " ↗")]));
-    if (r.reply && r.reply.text) {
+    if (r.reply && str(r.reply.text)) {
       card.appendChild(el("div", { class: "rv-reply" }, [
         el("p", { class: "rv-reply-h mono" }, [
           el("span", { text: t("reviews.reply") }),
-          r.reply.date ? el("time", { datetime: r.reply.date, text: " · " + formatDate(r.reply.date) }) : null
+          validDate(r.reply.date) ? el("time", { datetime: r.reply.date, text: " · " + formatDate(r.reply.date) }) : null
         ]),
-        el("p", { text: r.reply.text })
+        el("p", { text: str(r.reply.text) })
       ]));
     }
     var ask = askUrl(r);
@@ -175,11 +199,11 @@
     if (!box) return;
     var sum = document.getElementById("review-summary");
     var more = document.getElementById("review-more");
-    var list = REVIEWS.filter(function (r) { return r && r.rating >= 1 && r.rating <= 5; });
+    var list = REVIEWS.filter(function (r) { return r && typeof r === "object" && rating(r) && (str(r.name) || str(r.text)); });
     box.textContent = "";
     sum.textContent = "";
     more.hidden = true;
-    // пустой список: вместо полоски с кнопкой и подписи — одна карточка с приглашением
+    // пустой список: вместо полоски с кнопкой и подписи одна карточка с приглашением
     document.getElementById("review-bar").hidden = !list.length;
     document.getElementById("review-lead").hidden = !list.length;
     if (!list.length) {
@@ -189,11 +213,11 @@
       ]));
       return;
     }
-    var avg = list.reduce(function (a, r) { return a + r.rating; }, 0) / list.length;
+    var avg = list.reduce(function (a, r) { return a + rating(r); }, 0) / list.length;
     var avgText = (Math.round(avg * 10) / 10).toLocaleString(lang === "ru" ? "ru-RU" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     sum.appendChild(el("span", { class: "rv-avg", text: "★ " + avgText }));
     sum.appendChild(el("span", { class: "rv-count", text: list.length + " " + plural(list.length, t("reviews.count").split("|")) }));
-    list.slice(0, reviewsShown).forEach(function (r) { box.appendChild(reviewCard(r)); });
+    each(list.slice(0, reviewsShown), function (r) { box.appendChild(reviewCard(r)); });
     if (list.length > reviewsShown) {
       more.hidden = false;
       more.textContent = t("reviews.more") + " (" + (list.length - reviewsShown) + ")";

@@ -1,5 +1,5 @@
 // Все тексты интерфейса в одном месте. В HTML: data-i18n="key" (текст), data-i18n-aria="key" (aria-label).
-// Тексты проектов, devlog и отзывов — в data/projects.js, data/devlog.js, data/reviews.js.
+// Тексты проектов, devlog и отзывов лежат в data/projects.js, data/devlog.js, data/reviews.js.
 window.I18N = {
   en: {
     "meta.title": "Alex Lin - developer",
@@ -14,7 +14,7 @@ window.I18N = {
     "nav.lang": "RU",
     "nav.langLabel": "Переключить на русский",
 
-    "hero.tagline": "Developer. I build useful things: Telegram bots, automation, scrapers — and that's just the start.",
+    "hero.tagline": "Developer. I build useful things: Telegram bots, automation, scrapers - and that's just the start.",
     "hero.projects": "Projects",
     "hero.telegram": "Message on Telegram",
 
@@ -93,7 +93,7 @@ window.I18N = {
     "nav.lang": "EN",
     "nav.langLabel": "Switch to English",
 
-    "hero.tagline": "Разработчик. Делаю полезные штуки: Telegram-боты, автоматизация, парсеры — и это только начало.",
+    "hero.tagline": "Разработчик. Делаю полезные штуки: Telegram-боты, автоматизация, парсеры - и это только начало.",
     "hero.projects": "Проекты",
     "hero.telegram": "Написать в Telegram",
 

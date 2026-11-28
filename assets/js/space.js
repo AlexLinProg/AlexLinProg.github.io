@@ -7,7 +7,7 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var stars = [], w = 0, h = 0, dpr = 1, raf = 0, last = 0;
 
-  // Детерминированный генератор — одинаковое небо при каждом ресайзе.
+  // Детерминированный генератор: одинаковое небо при каждом ресайзе.
   function rng(seed) {
     return function () {
       seed = (seed * 1664525 + 1013904223) >>> 0;
