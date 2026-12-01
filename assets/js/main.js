@@ -1,11 +1,12 @@
-// Язык (localStorage важнее navigator.language) и сборка разделов из data/*.js.
+// Язык (localStorage важнее navigator.language), тема и сборка разделов из data/*.js.
 (function () {
   var KEY = "lang";
   var dict = window.I18N;
   if (!dict) return;
   // Битый или пустой data/*.js не должен ронять страницу: берём только массивы.
   function arr(v) { return Array.isArray(v) ? v : []; }
-  var PROJECTS = arr(window.PROJECTS);
+  // hidden: true в data/projects.js: проекта нет ни в списке, ни на своей странице.
+  var PROJECTS = arr(window.PROJECTS).filter(function (p) { return p && typeof p === "object" && p.hidden !== true; });
   var DEVLOG = arr(window.DEVLOG);
   var REVIEWS = arr(window.REVIEWS);
   var BOT = "https://t.me/AlexLinReviewsBot";
@@ -290,6 +291,34 @@
     box.appendChild(el("p", { class: "btns" }, [ext(p.repo, t("project.code") + " ↗", "btn btn-primary")]));
   }
 
+  // ---------- Тема ----------
+  // Начальное значение ставит скрипт в <head>. Без сохранённого выбора следуем за системой.
+  var THEME_KEY = "theme";
+  var root = document.documentElement;
+  function theme() { return root.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+  function themeLabel() {
+    var b = document.getElementById("theme-toggle");
+    if (!b) return;
+    var label = t(theme() === "light" ? "nav.toDark" : "nav.toLight");
+    b.setAttribute("aria-label", label);
+    b.title = label;
+  }
+  function setTheme(th) {
+    root.setAttribute("data-theme", th);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", th === "light" ? "#f6f4fb" : "#0e0b16");
+    themeLabel();
+    try { window.dispatchEvent(new Event("themechange")); } catch (e) {}
+  }
+  function savedTheme() {
+    try { var v = localStorage.getItem(THEME_KEY); return v === "light" || v === "dark" ? v : null; } catch (e) { return null; }
+  }
+  if (window.matchMedia) {
+    var sys = window.matchMedia("(prefers-color-scheme: light)");
+    var onSys = function () { if (!savedTheme()) setTheme(sys.matches ? "light" : "dark"); };
+    if (sys.addEventListener) sys.addEventListener("change", onSys); else if (sys.addListener) sys.addListener(onSys);
+  }
+
   function apply(newLang) {
     lang = newLang;
     document.documentElement.lang = lang;
@@ -302,6 +331,7 @@
     renderDevlog();
     renderReviews();
     renderProjectPage();
+    themeLabel();
   }
 
   apply(detect());
@@ -314,6 +344,13 @@
     // фокус на первый новый отзыв, чтобы с клавиатуры не прыгать к началу
     var next = document.querySelectorAll("#review-list > li")[first];
     if (next) { next.setAttribute("tabindex", "-1"); next.focus({ preventScroll: false }); }
+  });
+
+  var themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) themeBtn.addEventListener("click", function () {
+    var next = theme() === "light" ? "dark" : "light";
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    setTheme(next);
   });
 
   var btn = document.getElementById("lang-toggle");

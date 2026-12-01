@@ -13,6 +13,8 @@ window.I18N = {
     "nav.contacts": "Contacts",
     "nav.lang": "RU",
     "nav.langLabel": "Переключить на русский",
+    "nav.toLight": "Light theme",
+    "nav.toDark": "Dark theme",
 
     "hero.tagline": "Developer. I build useful things: Telegram bots, automation, scrapers - and that's just the start.",
     "hero.projects": "Projects",
@@ -92,6 +94,8 @@ window.I18N = {
     "nav.contacts": "Контакты",
     "nav.lang": "EN",
     "nav.langLabel": "Switch to English",
+    "nav.toLight": "Светлая тема",
+    "nav.toDark": "Тёмная тема",
 
     "hero.tagline": "Разработчик. Делаю полезные штуки: Telegram-боты, автоматизация, парсеры - и это только начало.",
     "hero.projects": "Проекты",
