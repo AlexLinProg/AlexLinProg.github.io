@@ -4,6 +4,19 @@
 // Заказы клиентов без названия клиента ("бот записи для салона"), если нет разрешения.
 window.DEVLOG = [
   {
+    "date": "2026-12-03",
+    "kind": "personal",
+    "ru": {
+      "title": "yaml-cv: резюме из одного YAML-файла",
+      "text": "Сделал небольшую консольную утилиту на Python. Пишешь резюме один раз в YAML, а она собирает аккуратную одностраничную HTML-версию и PDF для печати.\n\nПравить резюме в Word каждый раз скучно, и вёрстка где-нибудь да поедет. Здесь меняешь пару строк в файле и пересобираешь.\n\nЧто умеет:\n- HTML получается одним файлом, стили и фото внутри, можно просто отправить или выложить на любой хостинг\n- PDF через Chrome или Chromium, который уже стоит, или кнопкой «Печать» в браузере (печатные стили под A4)\n- 3 темы: classic, modern с боковой колонкой и minimal, плюс своя тема из папки\n- yamlcv init создаёт заготовку со всеми полями\n- если в YAML чего-то не хватает, пишет понятную ошибку\n\nНикаких аккаунтов и онлайн-сервисов, только PyYAML и Jinja2. Покрыл тестами, лицензия MIT."
+    },
+    "en": {
+      "title": "yaml-cv: a resume from one YAML file",
+      "text": "Made a small command line tool in Python. You write your resume once in YAML, and it builds a clean one page HTML version and a PDF for print.\n\nEditing a resume in Word every time is boring, and the layout always breaks somewhere. Here you change a couple of lines and build again.\n\nWhat it does:\n- the HTML is one file with styles and photo inside, so you can just send it or put it on any hosting\n- PDF through Chrome or Chromium you already have, or the Print button in the browser (A4 print styles)\n- 3 themes: classic, modern with a side column and minimal, plus your own theme from a folder\n- yamlcv init writes a starter file with all fields\n- clear errors if something is missing in the YAML\n\nNo accounts and no online services, just PyYAML and Jinja2. Covered with tests, MIT license."
+    },
+    "link": "https://github.com/AlexLinProg/yaml-cv"
+  },
+  {
     "date": "2026-12-02",
     "kind": "personal",
     "ru": {
