@@ -4,6 +4,19 @@
 // Заказы клиентов без названия клиента ("бот записи для салона"), если нет разрешения.
 window.DEVLOG = [
   {
+    "date": "2026-12-04",
+    "kind": "personal",
+    "ru": {
+      "title": "Космос и физика в браузере",
+      "text": "Сделал для себя набор маленьких симуляций про космос и физику. Открываются прямо в браузере, на телефоне тоже. Ничего ставить не надо.\n\nСейчас их пять. Солнечная система с законами Кеплера, где можно запустить свою планету или комету. Гравитационная праща: как зонд разгоняется о планету. Чёрная дыра: как гнётся свет около горизонта и откуда берётся тень, упрощения подписал честно. Двойной маятник: 100 почти одинаковых маятников через несколько секунд расходятся кто куда. И точки Лагранжа, где можно висеть рядом с планетой.\n\nУ каждой симуляции есть ползунки и короткое объяснение на русском и английском. Сделано на чистом HTML, Canvas и JS, без сборщиков. Считается устойчивыми методами (leapfrog, неявная средняя точка), поэтому орбиты не разваливаются со временем. Код скоро будет на GitHub."
+    },
+    "en": {
+      "title": "Space and physics in the browser",
+      "text": "Made a set of small space and physics simulations for myself. They run right in the browser, on a phone too. Nothing to install.\n\nThere are five for now. A solar system with Kepler's laws, where you can launch your own planet or comet. A gravity assist: how a probe speeds up by flying past a planet. A black hole: how light bends near the horizon and where the shadow comes from, with the simplifications honestly marked. A double pendulum: 100 almost identical pendulums split apart in a few seconds. And Lagrange points, where you can hang next to a planet.\n\nEach simulation has sliders and a short explanation in Russian and English. Plain HTML, Canvas and JS, no build tools. It uses stable numerical methods (leapfrog, implicit midpoint), so orbits don't fall apart over time. The code will be on GitHub soon."
+    },
+    "image": "assets/devlog/2026-12-04-space-and-physics-in-the-browser.webp"
+  },
+  {
     "date": "2026-12-03",
     "kind": "personal",
     "ru": {
