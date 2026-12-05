@@ -4,6 +4,19 @@
 // Заказы клиентов без названия клиента ("бот записи для салона"), если нет разрешения.
 window.DEVLOG = [
   {
+    "date": "2026-12-05",
+    "kind": "personal",
+    "ru": {
+      "title": "Запустил свой VPN-сервис PAIVPN",
+      "text": "Свой VPN вырос в сервис. Внутри панель Remnawave: у каждого личная подписка со сроком, лимитом трафика и устройств. Выход в Нидерландах, плюс мост в России, чтобы работало и на мобильном интернете. Российские сайты идут напрямую с моста.\n\nПродажа идёт через Telegram-бота: тарифы, пробный период, оплата звёздами, рефералка, промокоды, напоминания об окончании. Старого бота переписал почти с нуля: нашёл и закрыл дыры с повторной оплатой, промокодами больше 100% и ключами без срока. Рядом отдельный бот поддержки, сайт с тарифами и кабинет в Mini App.\n\nСамое долгое - протоколы. Часть из них с мобильного интернета просто не проходила, оставил XHTTP+TLS за своим доменом. Сейчас идёт тест."
+    },
+    "en": {
+      "title": "Launched my own VPN service, PAIVPN",
+      "text": "My personal VPN grew into a service. It runs on a Remnawave panel: every user gets a personal subscription with an expiry date, a traffic limit and a device limit. The exit server is in the Netherlands, plus a bridge inside Russia so it also works on mobile internet. Russian sites go directly from the bridge.\n\nSales go through a Telegram bot: plans, free trial, Telegram Stars payments, referrals, promo codes, expiry reminders. I rewrote the old bot almost from scratch and fixed its holes: double payments, promo codes over 100% and keys with no expiry. Next to it there is a separate support bot, a website with plans and an account page in a Mini App.\n\nThe longest part was protocols. Some of them just did not get through on mobile internet, so I kept XHTTP+TLS behind my own domain. Testing now."
+    },
+    "image": "assets/devlog/2026-12-05-launched-my-own-vpn-service-paivpn.webp"
+  },
+  {
     "date": "2026-12-04",
     "kind": "personal",
     "ru": {
