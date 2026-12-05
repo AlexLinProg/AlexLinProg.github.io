@@ -64,23 +64,148 @@
     } catch (e) { return iso; }
   }
 
+  // ---------- Проекты: листание страницами ----------
+  // Карточек на странице: столбцы сетки (из CSS) x 2 ряда. Всё влезло: кнопки скрыты.
+  var projPage = 0;
+  var PROJ_LAST = "lastProject";
+  function perPage(box) {
+    var cols = getComputedStyle(box).gridTemplateColumns.split(" ").filter(Boolean).length || 1;
+    return cols * 2;
+  }
+  function pages(box) { return Math.max(1, Math.ceil(PROJECTS.length / perPage(box))); }
+
   function renderProjects() {
     var box = document.getElementById("project-list");
     if (!box) return;
     box.textContent = "";
-    each(PROJECTS, function (p) {
-      var tx = p[lang];
-      var page = "project.html?p=" + encodeURIComponent(p.id);
-      box.appendChild(el("li", { class: "card project" }, [
-        el("h3", null, [el("a", { href: page, class: "stretch", text: p.name })]),
-        el("p", { text: tx.short }),
-        chips(p.stack),
-        el("div", { class: "card-links" }, [
-          el("span", { class: "more", "aria-hidden": "true", text: t("projects.more") + " ›" }),
-          ext(p.repo, t("projects.code") + " ↗", "code-link")
-        ])
-      ]));
+    PROJECTS.forEach(function (p, i) {
+      try {
+        var tx = p[lang];
+        var page = "project.html?p=" + encodeURIComponent(p.id);
+        var li = el("li", { class: "card project", "data-i": i }, [
+          el("h3", null, [el("a", { href: page, class: "stretch", text: p.name })]),
+          el("p", { text: tx.short }),
+          chips(p.stack),
+          el("div", { class: "card-links" }, [
+            el("span", { class: "more", "aria-hidden": "true", text: t("projects.more") + " ›" }),
+            ext(p.repo, t("projects.code") + " ↗", "code-link")
+          ])
+        ]);
+        li.querySelector(".stretch").addEventListener("click", function () {
+          try { sessionStorage.setItem(PROJ_LAST, p.id); } catch (e) {}
+        });
+        box.appendChild(li);
+      } catch (e) { if (window.console) console.warn("skip item", e); }
     });
+    showProjPage(false);
+  }
+
+  function chevron(d) {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS(ns, "path");
+    path.setAttribute("d", d);
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function pagerEl() {
+    var nav = document.getElementById("project-pager");
+    if (nav || !document.getElementById("project-list")) return nav;
+    nav = el("nav", { id: "project-pager", class: "pager" }, [
+      el("button", { type: "button", class: "pager-btn", "data-dir": "-1" }, [chevron("M15 5l-7 7 7 7")]),
+      el("span", { class: "pager-num mono", "aria-hidden": "true" }),
+      el("span", { class: "sr-only", "aria-live": "polite" }),
+      el("button", { type: "button", class: "pager-btn", "data-dir": "1" }, [chevron("M9 5l7 7-7 7")])
+    ]);
+    nav.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".pager-btn") : null;
+      if (b) goProjPage(projPage + Number(b.getAttribute("data-dir")));
+    });
+    document.getElementById("project-list").insertAdjacentElement("afterend", nav);
+    return nav;
+  }
+
+  function goProjPage(n) {
+    var box = document.getElementById("project-list");
+    if (!box) return;
+    var total = pages(box);
+    if (n < 0 || n >= total || n === projPage) return;
+    projPage = n;
+    showProjPage(true);
+  }
+
+  function showProjPage(moved) {
+    var box = document.getElementById("project-list");
+    var nav = pagerEl();
+    if (!box || !nav) return;
+    var size = perPage(box), total = pages(box);
+    if (projPage >= total) projPage = total - 1;
+    var items = box.children;
+    for (var i = 0; i < items.length; i++) {
+      var on = Math.floor(i / size) === projPage;
+      items[i].hidden = !on;
+      items[i].classList.toggle("page-in", on && moved);
+    }
+    nav.hidden = total < 2;
+    nav.setAttribute("aria-label", t("projects.pager"));
+    var btns = nav.querySelectorAll(".pager-btn");
+    [[btns[0], projPage === 0, "projects.prev"], [btns[1], projPage === total - 1, "projects.next"]].forEach(function (x) {
+      // aria-disabled вместо disabled: фокус не теряется, когда дошли до края
+      x[0].setAttribute("aria-disabled", x[1] ? "true" : "false");
+      x[0].setAttribute("aria-label", t(x[2]));
+      x[0].title = t(x[2]);
+    });
+    nav.querySelector(".pager-num").textContent = (projPage + 1) + " / " + total;
+    nav.querySelector(".sr-only").textContent = moved ? t("projects.page").replace("{n}", projPage + 1).replace("{m}", total) : "";
+  }
+
+  function initProjPager() {
+    var box = document.getElementById("project-list");
+    if (!box) return;
+    // вернулись со страницы проекта: открываем страницу, где он лежит
+    var last = null;
+    try { last = sessionStorage.getItem(PROJ_LAST); } catch (e) {}
+    PROJECTS.forEach(function (p, i) { if (p.id === last) projPage = Math.floor(i / perPage(box)); });
+    showProjPage(false);
+    // ширина поменялась: число карточек на странице другое, первая видимая остаётся на экране
+    var size = perPage(box);
+    window.addEventListener("resize", function () {
+      var now = perPage(box);
+      if (now === size) return;
+      projPage = Math.floor(projPage * size / now);
+      size = now;
+      showProjPage(false);
+    });
+    // стрелки клавиатуры, когда фокус внутри раздела «Проекты»
+    var sec = document.getElementById("projects") || box;
+    sec.addEventListener("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var before = projPage;
+      goProjPage(projPage + (e.key === "ArrowRight" ? 1 : -1));
+      if (projPage === before) return;
+      e.preventDefault();
+      // фокус был на карточке, которая теперь скрыта: переносим на первую карточку новой страницы
+      if (box.contains(document.activeElement)) {
+        var first = box.querySelector("li:not([hidden]) .stretch");
+        if (first) first.focus();
+      }
+    });
+    // свайп на телефоне
+    var sx = null, sy = 0;
+    box.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) { sx = null; return; }
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (sx == null || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goProjPage(projPage + (dx < 0 ? 1 : -1));
+    }, { passive: true });
   }
 
   // Данные приходят от PAI: ссылки только https, картинки только из assets/devlog/.
@@ -100,32 +225,82 @@
     return a;
   }
 
+  // ---------- Devlog: записи свёрнуты, по кнопке раскрываются ----------
+  var PREVIEW = 150;
+  var logOpen = {};
+  // Начало текста до PREVIEW символов, по границе слова, с многоточием.
+  function preview(text) {
+    var flat = text.replace(/\s+/g, " ").trim();
+    if (flat.length <= PREVIEW) return flat;
+    var cut = flat.slice(0, PREVIEW + 1);
+    var sp = cut.lastIndexOf(" ");
+    cut = sp > PREVIEW * 0.6 ? cut.slice(0, sp) : flat.slice(0, PREVIEW);
+    return cut.replace(/[\s.,;:!?(]+$/, "") + "…";
+  }
+  function paras(text) {
+    return text.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean)
+      .map(function (s) { return el("p", { text: s }); });
+  }
+  function setLog(li, open) {
+    var b = li.querySelector(".log-toggle");
+    if (!b) return;
+    li.classList.toggle("open", open);
+    li.querySelector(".log-preview").hidden = open;
+    li.querySelector(".log-full").hidden = !open;
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.querySelector("span").textContent = t(open ? "devlog.collapse" : "devlog.expand");
+  }
+
   function renderDevlog() {
     var box = document.getElementById("devlog-list");
     if (!box) return;
     box.textContent = "";
-    each(DEVLOG, function (d) {
-      if (!d || typeof d !== "object") return;
-      var tx = d[lang] || d.en || d.ru || {};
-      var title = str(tx.title);
-      var text = str(tx.text);
-      if (!title) return;
-      var body = [el("h3", { text: title })];
-      if (text) body.push(el("p", { text: text }));
-      var img = safeImage(d.image);
-      if (img) body.push(zoomable(img, title, "log-img"));
-      var links = [];
-      var href = safeUrl(d.link);
-      if (href) links.push(ext(href, t("devlog.link") + " ↗"));
-      var proj = typeof d.project === "string" && PROJECTS.filter(function (x) { return x.id === d.project; })[0];
-      if (proj) links.push(el("a", { href: "project.html?p=" + encodeURIComponent(proj.id), text: t("devlog.project") + ": " + proj.name + " ›" }));
-      if (links.length) body.push(el("p", { class: "log-links" }, links));
-      var head = [el("time", { class: "mono", datetime: validDate(d.date), text: formatDate(d.date) })];
-      if (typeof d.kind === "string" && /^(order|personal|news)$/.test(d.kind)) head.push(el("span", { class: "log-kind mono", text: t("devlog.kind." + d.kind) }));
-      box.appendChild(el("li", { class: "log" }, [
-        el("div", { class: "log-date mono" }, head),
-        el("div", { class: "log-body" }, body)
-      ]));
+    DEVLOG.forEach(function (d, i) {
+      try {
+        if (!d || typeof d !== "object") return;
+        var tx = d[lang] || d.en || d.ru || {};
+        var title = str(tx.title);
+        var text = str(tx.text);
+        if (!title) return;
+        var full = text ? paras(text) : [];
+        var img = safeImage(d.image);
+        if (img) full.push(zoomable(img, title, "log-img"));
+        var links = [];
+        var href = safeUrl(d.link);
+        if (href) links.push(ext(href, t("devlog.link") + " ↗"));
+        var proj = typeof d.project === "string" && PROJECTS.filter(function (x) { return x.id === d.project; })[0];
+        if (proj) links.push(el("a", { href: "project.html?p=" + encodeURIComponent(proj.id), text: t("devlog.project") + ": " + proj.name + " ›" }));
+        if (links.length) full.push(el("p", { class: "log-links" }, links));
+
+        var head = [el("time", { class: "mono", datetime: validDate(d.date), text: formatDate(d.date) })];
+        if (typeof d.kind === "string" && /^(order|personal|news)$/.test(d.kind)) head.push(el("span", { class: "log-kind mono", text: t("devlog.kind." + d.kind) }));
+        var body = el("div", { class: "log-body" }, [el("h3", { text: title })]);
+        var li = el("li", { class: "log" }, [el("div", { class: "log-date mono" }, head), body]);
+
+        // короткая запись без фото целиком влезает в превью: без кнопки
+        var short = text.replace(/\s+/g, " ").trim().length <= PREVIEW && !img && text.indexOf("\n") < 0;
+        if (short) {
+          full.forEach(function (n) { body.appendChild(n); });
+        } else {
+          var key = (validDate(d.date) || "") + "|" + i;
+          var id = "log-full-" + i;
+          body.appendChild(el("p", { class: "log-preview", text: preview(text) }));
+          body.appendChild(el("div", { class: "log-full", id: id }, full));
+          var b = el("button", { type: "button", class: "log-toggle", "aria-controls": id }, [
+            el("span"), chevron("M6 9l6 6 6-6")
+          ]);
+          b.addEventListener("click", function () {
+            var open = !li.classList.contains("open");
+            logOpen[key] = open;
+            setLog(li, open);
+            // свернули длинную запись: возвращаем её начало на экран
+            if (!open && li.getBoundingClientRect().top < 0) li.scrollIntoView({ block: "start" });
+          });
+          body.appendChild(b);
+          setLog(li, !!logOpen[key]);
+        }
+        box.appendChild(li);
+      } catch (e) { if (window.console) console.warn("skip item", e); }
     });
   }
 
@@ -289,6 +464,25 @@
     box.appendChild(el("h2", { class: "h-sub", text: t("project.stack") }));
     box.appendChild(chips(p.stack));
     box.appendChild(el("p", { class: "btns" }, [ext(p.repo, t("project.code") + " ↗", "btn btn-primary")]));
+
+    // соседние проекты (по кругу), скрытые не считаются
+    try { sessionStorage.setItem(PROJ_LAST, p.id); } catch (e) {}
+    var n = PROJECTS.length, at = PROJECTS.indexOf(p);
+    if (n > 1) {
+      var prev = PROJECTS[(at - 1 + n) % n], next = PROJECTS[(at + 1) % n];
+      var link = function (q, cls, label, dir) {
+        var a = el("a", { href: "project.html?p=" + encodeURIComponent(q.id), class: "proj-nav-link " + cls, rel: dir }, [
+          el("span", { class: "proj-nav-label mono", text: label }),
+          el("span", { class: "proj-nav-name", text: q.name })
+        ]);
+        a.insertBefore(chevron(dir === "prev" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"), dir === "prev" ? a.firstChild : null);
+        return a;
+      };
+      box.appendChild(el("nav", { class: "proj-nav", "aria-label": t("project.nav") }, [
+        link(prev, "proj-prev", t("project.prev"), "prev"),
+        link(next, "proj-next", t("project.next"), "next")
+      ]));
+    }
   }
 
   // ---------- Тема ----------
@@ -335,6 +529,7 @@
   }
 
   apply(detect());
+  initProjPager();
 
   var moreBtn = document.getElementById("review-more");
   if (moreBtn) moreBtn.addEventListener("click", function () {

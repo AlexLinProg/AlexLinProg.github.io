@@ -35,9 +35,15 @@ window.I18N = {
     "projects.title": "Projects",
     "projects.more": "Details",
     "projects.code": "Code",
+    "projects.pager": "Project pages",
+    "projects.prev": "Previous page",
+    "projects.next": "Next page",
+    "projects.page": "Page {n} of {m}",
 
     "devlog.title": "Devlog",
     "devlog.link": "Link",
+    "devlog.expand": "Read more",
+    "devlog.collapse": "Show less",
     "devlog.project": "Project",
     "devlog.kind.order": "order",
     "devlog.kind.personal": "personal",
@@ -80,7 +86,10 @@ window.I18N = {
     "project.code": "View code on GitHub",
     "project.notFound": "Project not found.",
     "project.shotAlt": "Screenshot",
-    "project.close": "Close"
+    "project.close": "Close",
+    "project.nav": "Other projects",
+    "project.prev": "Previous project",
+    "project.next": "Next project"
   },
   ru: {
     "meta.title": "Alex Lin - разработчик",
@@ -116,9 +125,15 @@ window.I18N = {
     "projects.title": "Проекты",
     "projects.more": "Подробнее",
     "projects.code": "Код",
+    "projects.pager": "Страницы проектов",
+    "projects.prev": "Предыдущая страница",
+    "projects.next": "Следующая страница",
+    "projects.page": "Страница {n} из {m}",
 
     "devlog.title": "Devlog",
     "devlog.link": "Ссылка",
+    "devlog.expand": "Читать полностью",
+    "devlog.collapse": "Свернуть",
     "devlog.project": "Проект",
     "devlog.kind.order": "заказ",
     "devlog.kind.personal": "своё",
@@ -161,6 +176,9 @@ window.I18N = {
     "project.code": "Смотреть код на GitHub",
     "project.notFound": "Проект не найден.",
     "project.shotAlt": "Скриншот",
-    "project.close": "Закрыть"
+    "project.close": "Закрыть",
+    "project.nav": "Другие проекты",
+    "project.prev": "Предыдущий проект",
+    "project.next": "Следующий проект"
   }
 };
