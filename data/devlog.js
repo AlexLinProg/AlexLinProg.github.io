@@ -4,6 +4,18 @@
 // Заказы клиентов без названия клиента ("бот записи для салона"), если нет разрешения.
 window.DEVLOG = [
   {
+    "date": "2026-12-06",
+    "kind": "news",
+    "ru": {
+      "title": "Итоги недели: 7 проектов закрыто",
+      "text": "Неделя вышла плотная, закрыл сразу семь штук:\n- TG Mini App для записи\n- этот сайт-визитка на GitHub Pages\n- CRM для мастеров в Телеграме (MVP) и план, как найти первых клиентов\n- генератор статичных резюме-страниц из YAML\n- бот-ведущий для ролевых чатов (пока MVP, без ИИ)\n- локальный бекап-менеджер с ротацией для папок\n- физика и космос в браузере, набор симуляций\n\nВ работе дальше: VPN-сервис, Mini App «мои услуги», бот для подписок, бот для записи и выборочная интеграция ECC. Больше всего времени сейчас уходит на VPN."
+    },
+    "en": {
+      "title": "Week recap: 7 projects done",
+      "text": "Busy week, closed seven things at once:\n- a Telegram Mini App for bookings\n- this portfolio site on GitHub Pages\n- a CRM for service pros in Telegram (MVP) plus a plan for finding the first clients\n- a static resume page generator from YAML\n- a game master bot for roleplay chats (MVP for now, no AI)\n- a local backup manager with rotation for folders\n- physics and space in the browser, a set of simulations\n\nStill in progress: a VPN service, a \"my services\" Mini App, a subscription bot, a booking bot and a selective ECC integration. Most of my time right now goes into the VPN."
+    }
+  },
+  {
     "date": "2026-12-05",
     "kind": "personal",
     "ru": {
