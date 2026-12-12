@@ -4,6 +4,18 @@
 // Заказы клиентов без названия клиента ("бот записи для салона"), если нет разрешения.
 window.DEVLOG = [
   {
+    "date": "2026-12-12",
+    "kind": "personal",
+    "ru": {
+      "title": "tg-fixture: тесты Telegram-бота без токена",
+      "text": "Сделал локальную заглушку Telegram Bot API, чтобы проверять своих ботов без подключения к Telegram. Можно отправить боту /start, нажать кнопку «Да» или «Нет» и посмотреть в журнале, что бот ответил.\n\nДобавил пример бота и сценарий для CI, который проверяет оба ответа. Всё на стандартной библиотеке Python 3.12."
+    },
+    "en": {
+      "title": "tg-fixture: testing Telegram bots without a token",
+      "text": "I built a local Telegram Bot API stub to test my bots without connecting to Telegram. You can send /start, click Yes or No, and check the call log to see how the bot responded.\n\nI added a sample bot and a CI scenario that checks both replies. It all runs on the Python 3.12 standard library."
+    }
+  },
+  {
     "date": "2026-12-06",
     "kind": "news",
     "ru": {
