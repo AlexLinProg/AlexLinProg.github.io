@@ -4,6 +4,18 @@
 // Заказы клиентов без названия клиента ("бот записи для салона"), если нет разрешения.
 window.DEVLOG = [
   {
+    "date": "2026-12-13",
+    "kind": "personal",
+    "ru": {
+      "title": "Змейка и 2048 на одной странице",
+      "text": "Собрал две браузерные игры на одной странице: Змейку и 2048. Между ними можно переключаться через общее меню. На компьютере играешь стрелками, на телефоне - свайпами. Рекорды сохраняются в браузере и видны в меню.\n\nОбе игры написал на чистом JavaScript, поле рисуется на Canvas. Проект можно выложить как обычный статический сайт, сборка не нужна."
+    },
+    "en": {
+      "title": "Snake and 2048 on one page",
+      "text": "I put two browser games on one page: Snake and 2048. You can switch between them from the same menu, play with the arrow keys on a computer, or swipe on a phone. The browser saves your high scores and shows them in the menu.\n\nBoth games use plain JavaScript and draw their boards on a canvas. The project can be hosted as a static site with no build step."
+    }
+  },
+  {
     "date": "2026-12-12",
     "kind": "personal",
     "ru": {
