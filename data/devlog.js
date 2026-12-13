@@ -7,6 +7,18 @@ window.DEVLOG = [
     "date": "2026-12-13",
     "kind": "personal",
     "ru": {
+      "title": "repo-demo: демо-страница для репозитория",
+      "text": "Собрал repo-demo для проектов в портфолио. Скрипт берёт README, скриншоты и примеры команд и собирает из них одну страницу. На ней можно посмотреть, как выглядит проект, и скопировать команды для запуска.\n\nДля сборки достаточно Python 3.11. Название, описание и подписи к скриншотам задаются в demo.toml. Добавил пример workflow для GitHub Pages, чтобы страницу можно было собирать и выкладывать из репозитория."
+    },
+    "en": {
+      "title": "repo-demo: a demo page for your repository",
+      "text": "I built repo-demo for the projects in my portfolio. It takes a README, screenshots, and example commands and turns them into a single page. You can see what the project looks like and copy the commands to run it.\n\nThe build only needs Python 3.11 or newer. You set the title, description, and screenshot captions in demo.toml. I included a sample GitHub Pages workflow so the page can be built and deployed from the repository."
+    }
+  },
+  {
+    "date": "2026-12-13",
+    "kind": "personal",
+    "ru": {
       "title": "Змейка и 2048 на одной странице",
       "text": "Собрал две браузерные игры на одной странице: Змейку и 2048. Между ними можно переключаться через общее меню. На компьютере играешь стрелками, на телефоне - свайпами. Рекорды сохраняются в браузере и видны в меню.\n\nОбе игры написал на чистом JavaScript, поле рисуется на Canvas. Проект можно выложить как обычный статический сайт, сборка не нужна."
     },
