@@ -5,6 +5,18 @@
 window.DEVLOG = [
   {
     "date": "2026-12-13",
+    "kind": "news",
+    "ru": {
+      "title": "Итоги недели: VPN и три небольших проекта",
+      "text": "VPN пока в бете. Сейчас его тестируют 15 человек, и по первым отзывам всё устраивает) Если дальше всё пойдёт так же, думаю, платный запуск уже не за горами.\n\nЗаодно закончил три небольших проекта. Один превращает папку с Markdown-заметками в сайт с поиском и тегами. Второй собирает демо-страницу репозитория из README, скриншотов и команд запуска. А третий просто для игры - Змейка и 2048 на одной странице, со свайпами на телефоне и рекордами в браузере."
+    },
+    "en": {
+      "title": "This week: VPN beta and three small projects",
+      "text": "The VPN is still in beta. There are 15 people testing it right now, and they’re happy with it so far) If things keep going this way, I think a paid launch is pretty close.\n\nI also wrapped up three small projects. One turns a folder of Markdown notes into a site with search and tags. Another builds a demo page for a repo from its README, screenshots, and commands to run it. And the third is just for fun - Snake and 2048 on one page, with swipe controls on phones and high scores saved in the browser."
+    }
+  },
+  {
+    "date": "2026-12-13",
     "kind": "personal",
     "ru": {
       "title": "repo-demo: демо-страница для репозитория",
