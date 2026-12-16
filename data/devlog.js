@@ -7,6 +7,18 @@ window.DEVLOG = [
     "date": "2026-12-16",
     "kind": "personal",
     "ru": {
+      "title": "Фотоотчёт с ремонта прямо в Telegram",
+      "text": "Когда в чат скидывают сразу 30 фото с ремонта, через неделю уже не разберёшь, где что было и что в итоге сделали.\n\nСделал бота для ремонтных бригад. Указываешь объект и этап работ, кидаешь фото до и после, пишешь пару слов. Бот ставит снимки рядом и собирает PDF с логотипом бригады. Можно сразу переслать заказчику.\n\nОба фото можно кинуть одним альбомом. А если забыл снять, как было до ремонта, жмёшь «Нет фото» и идёшь дальше."
+    },
+    "en": {
+      "title": "Renovation photo reports right in Telegram",
+      "text": "Drop 30 renovation photos into a chat and a week later it’s hard to tell what things looked like before or what actually changed.\n\nI built a Telegram bot for renovation crews. Pick the job site and stage of work, send the before and after photos, and add a short note. The bot puts the photos side by side in a PDF with the crew’s logo. It’s ready to forward to the client.\n\nYou can send both photos as one album. Forgot to take a before shot? Tap “No photo” and keep going."
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "kind": "personal",
+    "ru": {
       "title": "Мониторинг сайтов и портов в одном файле",
       "text": "Сайт может вернуть 200 OK и показать заглушку. Поэтому в своём скрипте я добавил проверку по слову. Если его нет на странице, скрипт повторит запрос.\n\nВесь код в одном файле на Python, ставить библиотеки не нужно. Скрипт можно запускать раз в минуту через cron. Он проверяет сайты и TCP-порты, сохраняет историю в SQLite и собирает локальную HTML-страницу. На ней видно, когда за последние сутки были сбои и как менялось время отклика."
     },
