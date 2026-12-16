@@ -7,6 +7,18 @@ window.DEVLOG = [
     "date": "2026-12-16",
     "kind": "personal",
     "ru": {
+      "title": "Мониторинг сайтов и портов в одном файле",
+      "text": "Сайт может вернуть 200 OK и показать заглушку. Поэтому в своём скрипте я добавил проверку по слову. Если его нет на странице, скрипт повторит запрос.\n\nВесь код в одном файле на Python, ставить библиотеки не нужно. Скрипт можно запускать раз в минуту через cron. Он проверяет сайты и TCP-порты, сохраняет историю в SQLite и собирает локальную HTML-страницу. На ней видно, когда за последние сутки были сбои и как менялось время отклика."
+    },
+    "en": {
+      "title": "Website and port monitoring in one Python file",
+      "text": "A site can return 200 OK and still show a placeholder page. So I added an option to check for a specific word. If it’s missing, the script tries again.\n\nAll the code fits in one Python file with no extra packages to install. You can run it every minute with cron. It checks websites and TCP ports, saves the results in SQLite and builds a local HTML page showing outages and response times over the last 24 hours."
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "kind": "personal",
+    "ru": {
       "title": "48 космических миссий на одной странице",
       "text": "Собрал таймлайн космических миссий, начиная со «Спутника-1». Можно, например, выбрать только марсоходы и посмотреть, в каком порядке их запускали. Фильтры сохраняются в адресе страницы, так что подборку можно добавить в закладки.\n\nСделал всё на чистом HTML, CSS и JS. Чтобы открыть страницу, достаточно дважды кликнуть по index.html. На фоне медленно движутся звёзды, иногда одна падает."
     },
