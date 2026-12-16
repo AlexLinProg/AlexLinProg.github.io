@@ -4,6 +4,19 @@
 // Заказы клиентов без названия клиента ("бот записи для салона"), если нет разрешения.
 window.DEVLOG = [
   {
+    "date": "2026-12-16",
+    "kind": "personal",
+    "ru": {
+      "title": "48 космических миссий на одной странице",
+      "text": "Собрал таймлайн космических миссий, начиная со «Спутника-1». Можно, например, выбрать только марсоходы и посмотреть, в каком порядке их запускали. Фильтры сохраняются в адресе страницы, так что подборку можно добавить в закладки.\n\nСделал всё на чистом HTML, CSS и JS. Чтобы открыть страницу, достаточно дважды кликнуть по index.html. На фоне медленно движутся звёзды, иногда одна падает."
+    },
+    "en": {
+      "title": "48 space missions on one page",
+      "text": "I put together a timeline of space missions starting with Sputnik 1. You can pick out just the Mars rovers, for example, and see the order they launched in. The filters stay in the URL so you can bookmark the view.\n\nI built it with plain HTML, CSS and JS. Just double-click index.html to open it. The stars drift slowly in the background, and every now and then you’ll see a shooting star."
+    },
+    "image": "assets/devlog/2026-12-16-48-space-missions-on-one-page.webp"
+  },
+  {
     "date": "2026-12-13",
     "kind": "news",
     "ru": {
