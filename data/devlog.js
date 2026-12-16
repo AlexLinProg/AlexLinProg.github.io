@@ -7,6 +7,18 @@ window.DEVLOG = [
     "date": "2026-12-16",
     "kind": "personal",
     "ru": {
+      "title": "Что изменилось в прайсе поставщика",
+      "text": "«1 234,50 руб.» моя программа прочитала как 123 450 рублей. Хорошо, что это был тест. Исправил, теперь проходят все 24.\n\nСделал утилиту для сравнения двух прайсов в Excel. Даёшь ей старый и новый файлы, она сверяет товары по артикулам и собирает отчёт. Всё работает на компьютере, прайсы никуда загружать не нужно.\n\nДля демо придумал два прайса. В новом появилось 4 товара, пропало 6, подорожало 11, подешевело 7. В обоих файлах нашлись повторяющиеся артикулы. Их вынес на отдельный лист, чтобы сразу было видно, что проверить вручную."
+    },
+    "en": {
+      "title": "What changed in the supplier’s price list?",
+      "text": "My program read “1 234,50 руб.” as 123,450 rubles. Good thing that was a test. I fixed the bug and all 24 tests now pass.\n\nI built a tool that compares two Excel price lists. Give it the old and new files and it matches products by SKU and puts the changes in a spreadsheet. It runs locally, so there’s no need to upload either file.\n\nI made up two price lists for the demo. The new one had 4 new products, 6 were gone, 11 went up in price and 7 got cheaper. Both files had duplicate SKUs. I put those on a separate sheet so it’s easy to see what needs a manual check."
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "kind": "personal",
+    "ru": {
       "title": "Фотоотчёт с ремонта прямо в Telegram",
       "text": "Когда в чат скидывают сразу 30 фото с ремонта, через неделю уже не разберёшь, где что было и что в итоге сделали.\n\nСделал бота для ремонтных бригад. Указываешь объект и этап работ, кидаешь фото до и после, пишешь пару слов. Бот ставит снимки рядом и собирает PDF с логотипом бригады. Можно сразу переслать заказчику.\n\nОба фото можно кинуть одним альбомом. А если забыл снять, как было до ремонта, жмёшь «Нет фото» и идёшь дальше."
     },
