@@ -7,6 +7,18 @@ window.DEVLOG = [
     "date": "2026-12-17",
     "kind": "personal",
     "ru": {
+      "title": "Бот для приёмки техники в ремонт",
+      "text": "Сделал Telegram-бота для мастерских, чтобы после сдачи телефона в ремонт не приходилось звонить и спрашивать «ну что там с моим телефоном?»)\n\nМастер меняет статус в боте, а клиент открывает свою ссылку и видит, на каком этапе ремонт. Для этого даже Telegram не нужен. А если подключить бота, он сам пришлёт уведомление, когда что-то изменится. Там же можно согласовать стоимость ремонта одной кнопкой.\n\nДобавил команду /demo, она создаёт три вымышленных заказа. Можно самому выставить цену как мастер и тут же ответить как клиент)"
+    },
+    "en": {
+      "title": "A Telegram bot for repair shops",
+      "text": "I built a Telegram bot for repair shops so you don’t have to keep calling to ask how your phone’s doing after you drop it off for repair)\n\nThe technician updates the status in the bot, and you can check it anytime using your own link. You don’t even need Telegram for that. If you do use the bot, it’ll message you whenever the status changes. You can also approve the repair quote right there with one tap.\n\nI added a /demo command that creates three sample orders. You can send a quote as the technician, then switch sides and respond as the customer)"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "kind": "personal",
+    "ru": {
       "title": "А какой макет в итоге печатаем?",
       "text": "Сделал небольшой сервис для согласования макетов. Менеджер загружает PDF или картинку и кидает заказчику ссылку. Тот открывает макет, пишет, что поправить, или жмёт «В печать».\n\nЕсли заказчик одобрил третью версию, а потом загрузили четвёртую, её придётся согласовать отдельно. А третью можно скачать прямо из заказа, не надо искать по всей переписке тот самый файл)"
     },
