@@ -4,6 +4,18 @@
 // Заказы клиентов без названия клиента ("бот записи для салона"), если нет разрешения.
 window.DEVLOG = [
   {
+    "date": "2026-12-17",
+    "kind": "personal",
+    "ru": {
+      "title": "Сколько стоит вывеска?",
+      "text": "Сделал калькулятор для сайта мастерской. Вводишь размеры вывески, выбираешь материал и подсветку, сразу видишь примерную цену от и до.\n\nЕсли цена устраивает, тут же оставляешь заявку. Менеджеру в Telegram приходят и контакты, и всё, что ты выбрал. Заново объяснять, какая нужна вывеска, уже не придётся)"
+    },
+    "en": {
+      "title": "How much does a sign cost?",
+      "text": "I built a calculator for a sign shop’s website. Enter the dimensions, pick a material and lighting, and you’ll see an estimated price range right away.\n\nIf that works for you, you can send a request right there. The shop gets your contact details and all your choices on Telegram, so you don’t have to explain what you want all over again)"
+    }
+  },
+  {
     "date": "2026-12-16",
     "kind": "personal",
     "ru": {
