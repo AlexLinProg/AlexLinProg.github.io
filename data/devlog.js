@@ -7,6 +7,18 @@ window.DEVLOG = [
     "date": "2026-12-17",
     "kind": "personal",
     "ru": {
+      "title": "А какой макет в итоге печатаем?",
+      "text": "Сделал небольшой сервис для согласования макетов. Менеджер загружает PDF или картинку и кидает заказчику ссылку. Тот открывает макет, пишет, что поправить, или жмёт «В печать».\n\nЕсли заказчик одобрил третью версию, а потом загрузили четвёртую, её придётся согласовать отдельно. А третью можно скачать прямо из заказа, не надо искать по всей переписке тот самый файл)"
+    },
+    "en": {
+      "title": "So which version are we printing?",
+      "text": "I built a little tool for approving artwork before it goes to print. The print shop uploads a PDF or an image and sends the customer a link. They open it, leave a comment about what needs changing or hit “Approve for print”.\n\nIf the customer approves version 3 and someone uploads version 4, that one needs its own approval. You can still download version 3 straight from the order without digging through the whole chat to find it)"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "kind": "personal",
+    "ru": {
       "title": "Сколько стоит вывеска?",
       "text": "Сделал калькулятор для сайта мастерской. Вводишь размеры вывески, выбираешь материал и подсветку, сразу видишь примерную цену от и до.\n\nЕсли цена устраивает, тут же оставляешь заявку. Менеджеру в Telegram приходят и контакты, и всё, что ты выбрал. Заново объяснять, какая нужна вывеска, уже не придётся)"
     },
