@@ -4,6 +4,18 @@
 // Заказы клиентов без названия клиента ("бот записи для салона"), если нет разрешения.
 window.DEVLOG = [
   {
+    "date": "2026-12-18",
+    "kind": "personal",
+    "ru": {
+      "title": "Уведомления о ценах и остатках в Telegram",
+      "text": "Вчера килограмм кофе «Бразилия Сантос» стоил 1290 ₽, сегодня уже 1190 ₽. На складе как было 14 пачек, так и осталось. Это пример из демо)\n\nСделал скрипт для небольших магазинов. Выбираете до 20 товаров у одного поставщика, дальше скрипт сам сверяет цены и остатки. Если кофе подешевел или снова появился на складе, об этом придёт сообщение в Telegram.\n\nИсторию можно посмотреть в любой момент. А если ничего не поменялось, в чате тишина)"
+    },
+    "en": {
+      "title": "Price and stock alerts in Telegram",
+      "text": "Yesterday a kilo of Brazil Santos coffee cost 1,290 rubles. Today it’s down to 1,190, with the same 14 bags in stock. That’s an example from the demo)\n\nI wrote a script for small shops. You pick up to 20 products from one supplier and the script keeps track of prices and stock levels. If the coffee gets cheaper or comes back in stock, you get a message in Telegram.\n\nYou can check the history anytime. If nothing changes, the chat stays quiet)"
+    }
+  },
+  {
     "date": "2026-12-17",
     "kind": "personal",
     "ru": {
