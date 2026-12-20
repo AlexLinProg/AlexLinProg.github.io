@@ -4,6 +4,18 @@
 // Заказы клиентов без названия клиента ("бот записи для салона"), если нет разрешения.
 window.DEVLOG = [
   {
+    "date": "2026-12-20",
+    "kind": "news",
+    "ru": {
+      "title": "Итоги недели: 8 небольших проектов и что в работе",
+      "text": "За неделю закрыл восемь небольших проектов:\n- космический таймлайн - статичная страница о миссиях;\n- мониторинг uptime в одном файле;\n- фотоотчёт для ремонтных бригад;\n- сравнение прайса поставщика: что изменилось с прошлой версии;\n- виджет расчёта цены вывески;\n- согласование макетов по ссылке;\n- сервисный паспорт по QR;\n- бот для приёмки техники в ремонт.\n\nВ работе: VPN-сервис, PAIBrowser, сайт под заказ и бот для записи в Telegram. Дальше буду добивать их."
+    },
+    "en": {
+      "title": "Week recap: 8 small projects and what's in progress",
+      "text": "This week I finished eight small projects:\n- a space timeline - a static page about missions;\n- uptime monitoring in a single file;\n- photo reports for repair crews;\n- supplier price list diff: what changed since the last version;\n- a sign price calculator widget;\n- mockup approval via a link;\n- a QR service passport;\n- a bot for taking equipment in for repair.\n\nIn progress: a VPN service, PAIBrowser, a client website and a Telegram booking bot. Next up is finishing those."
+    }
+  },
+  {
     "date": "2026-12-18",
     "kind": "personal",
     "ru": {
