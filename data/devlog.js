@@ -4,6 +4,19 @@
 // Заказы клиентов без названия клиента ("бот записи для салона"), если нет разрешения.
 window.DEVLOG = [
   {
+    "date": "2026-12-24",
+    "kind": "personal",
+    "ru": {
+      "title": "offpass - генератор паролей и проверка надёжности офлайн",
+      "text": "Сделал небольшой CLI на Python: генерирует пароли и парольные фразы и проверяет чужие пароли на надёжность. Всё работает локально, ничего не уходит в сеть, зависимостей нет - только стандартная библиотека, случайность через secrets.\n\nТри команды: gen (пароль нужной длины, можно убрать похожие символы вроде l и 1), phrase (фраза из своего словаря на 1640 слов) и check. Проверка смотрит на пароль как атакующий: ищет частые пароли, слова с leet-заменами, клавиатурные дорожки, годы, повторы и показывает, сколько его будут подбирать офлайн и онлайн, плюс короткие советы. Есть вывод в JSON и 29 тестов.\n\nКоммиты в репо будут появляться в ближайшие дни."
+    },
+    "en": {
+      "title": "offpass - offline password generator and strength checker",
+      "text": "A small Python CLI that generates passwords and passphrases and checks how strong a password really is. Everything runs locally, nothing goes to the network, no dependencies - just the standard library, randomness from secrets.\n\nThree commands: gen (password of any length, can skip look-alike chars like l and 1), phrase (passphrase from my own 1640-word list) and check. The check looks at a password the way an attacker would: common passwords, words with leet swaps, keyboard walks, years, repeats. It shows offline and online crack time and gives short advice. JSON output and 29 tests included.\n\nCommits will show up in the repo over the next few days."
+    },
+    "link": "https://github.com/AlexLinProg/offpass"
+  },
+  {
     "date": "2026-12-20",
     "kind": "news",
     "ru": {
