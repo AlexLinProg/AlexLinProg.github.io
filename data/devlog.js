@@ -7,6 +7,18 @@ window.DEVLOG = [
     "date": "2026-12-24",
     "kind": "personal",
     "ru": {
+      "title": "cipherbox: классические шифры и как их ломать",
+      "text": "Сделал маленькую библиотеку на Python с классическими шифрами и CLI к ней. Хотелось разобраться, как эти шифры устроены на самом деле и почему их так легко взломать.\n\nЧто умеет:\n- Цезарь, атбаш, Виженер, XOR с повторяющимся ключом\n- base16, base32, base64, base85\n- взламывает Цезаря, Виженера и XOR с ключом в один байт через частотный анализ\n- угадывает, что за строка перед тобой (Цезарь? base64? base64 с XOR сверху?)\n- показывает шифрование по шагам, буква за буквой\n\nНапример, даёшь ему \"Tlla tl ha aol vsk iypknl ha uvvu\", а он отвечает: это Цезарь с ключом 7, \"Meet me at the old bridge at noon\".\n\nТолько стандартная библиотека, Python 3.10+, 45 тестов. Подходит для разминки перед CTF и просто чтобы поучиться. Скоро выложу на GitHub."
+    },
+    "en": {
+      "title": "cipherbox: classic ciphers and how to break them",
+      "text": "I made a small Python library with classic ciphers and a CLI for it. I wanted to understand how these ciphers really work and why they are so easy to break.\n\nWhat it does:\n- caesar, atbash, vigenere, xor with a repeating key\n- base16, base32, base64, base85\n- breaks caesar, vigenere and single byte xor with frequency analysis\n- guesses what a string is (caesar? base64? base64 with xor on top?)\n- shows encryption step by step, letter by letter\n\nFor example, give it \"Tlla tl ha aol vsk iypknl ha uvvu\" and it says: caesar with key 7, \"Meet me at the old bridge at noon\".\n\nOnly standard library, Python 3.10+, 45 tests. Good for CTF warmups and for learning. Coming to GitHub soon."
+    }
+  },
+  {
+    "date": "2026-12-24",
+    "kind": "personal",
+    "ru": {
       "title": "offpass - генератор паролей и проверка надёжности офлайн",
       "text": "Сделал небольшой CLI на Python: генерирует пароли и парольные фразы и проверяет чужие пароли на надёжность. Всё работает локально, ничего не уходит в сеть, зависимостей нет - только стандартная библиотека, случайность через secrets.\n\nТри команды: gen (пароль нужной длины, можно убрать похожие символы вроде l и 1), phrase (фраза из своего словаря на 1640 слов) и check. Проверка смотрит на пароль как атакующий: ищет частые пароли, слова с leet-заменами, клавиатурные дорожки, годы, повторы и показывает, сколько его будут подбирать офлайн и онлайн, плюс короткие советы. Есть вывод в JSON и 29 тестов.\n\nКоммиты в репо будут появляться в ближайшие дни."
     },
