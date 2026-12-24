@@ -4,6 +4,18 @@
 // Заказы клиентов без названия клиента ("бот записи для салона"), если нет разрешения.
 window.DEVLOG = [
   {
+    "date": "2026-12-25",
+    "kind": "personal",
+    "ru": {
+      "title": "subtool: чиню субтитры SRT и VTT",
+      "text": "Субтитры, которые находишь в сети или получаешь от кого-то, часто чуть отстают, сделаны под другой fps или с такими длинными строками, что не влезают в плеер. Сделал маленький инструмент, который всё это правит.\n\nЧто умеет:\n- переводить srt в vtt и обратно\n- сдвигать все реплики (1.5s, -200ms или таймкодом)\n- растягивать тайминг на коэффициент или под другой fps (23.976:25)\n- синхронизировать по двум точкам, как в редакторах субтитров\n- разбивать длинные строки, а если реплика всё равно не влезает, делить её на две по времени\n- склеивать субтитры от частей одного видео\n- чинить наложения, пустые реплики и неправильный порядок\n- читать русские srt в cp1251\n\nКроме команд есть локальная веб-страница: открываешь файл, видишь таблицу реплик, правишь текст и время двойным кликом, можно смотреть субтитры поверх своего видео и отменять действия. Всё работает только на твоём компьютере, файлы никуда не уходят.\n\nБез зависимостей, только Python, 60 тестов. Сам буду пользоваться для своих роликов с титрами. Код скоро появится на GitHub."
+    },
+    "en": {
+      "title": "subtool: fixing SRT and VTT subtitles",
+      "text": "Subs you find online or get from someone are often a bit late, made for another fps, or have lines too long for the player. I made a small tool that fixes that.\n\nWhat it does:\n- converts srt to vtt and back\n- shifts all cues (1.5s, -200ms or a timecode)\n- stretches timing by a factor or an fps pair (23.976:25)\n- syncs by two points, like subtitle editors do\n- wraps long lines, and splits a cue in two if it still doesn't fit\n- joins subs from parts of one video\n- fixes overlaps, empty cues and wrong order\n- reads old cp1251 files too\n\nBesides the commands there is a local web page: open a file, see a table of cues, double click to edit text and times, preview the subs over your own video, undo. Everything runs on your computer, files are not sent anywhere.\n\nNo dependencies, only Python, 60 tests. I'll use it myself for my videos with captions. The code is coming to GitHub soon."
+    }
+  },
+  {
     "date": "2026-12-24",
     "kind": "personal",
     "ru": {
