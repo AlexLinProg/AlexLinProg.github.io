@@ -7,6 +7,18 @@ window.DEVLOG = [
     "date": "2026-12-25",
     "kind": "personal",
     "ru": {
+      "title": "«Сколько стоит ошибка?» - симулятор своего сервиса",
+      "text": "Начал делать браузерную игру про запуск своего маленького сервиса. Нужно продержаться 30 дней. Ночью падает сервер, утром приходит крупный заказ, вечером клиент просит вернуть деньги. Следить приходится за деньгами, сном, доверием клиентов и стабильностью сервера.\n\nГлавное тут - последствия. Решение, которое сегодня выглядит удобным, может аукнуться через несколько дней. А если не выспался, везёт меньше. В конце можно переиграть один день и сравнить на графике, как пошла бы вся история.\n\nСервис в игре вымышленный: онлайн-запись для маленьких салонов. Цифры и события тоже выдуманы. Делаю на чистых HTML, CSS и JS, открывается двойным кликом по файлу. Код буду выкладывать на GitHub по ходу работы, ссылку добавлю, когда можно будет поиграть."
+    },
+    "en": {
+      "title": "\"What Does a Mistake Cost?\" - a small service simulator",
+      "text": "Started a browser game about launching your own small service. You need to last 30 days. The server goes down at night, a big order comes in the morning, a client asks for a refund in the evening. You keep an eye on money, sleep, customer trust and server stability.\n\nThe main thing is consequences. A decision that looks convenient today can come back a few days later. And if you didn't get enough sleep, your luck gets worse. At the end you can replay one day and compare on a chart how the whole story would have gone.\n\nThe service in the game is made up: online booking for small salons. The numbers and events are made up too. I'm building it in plain HTML, CSS and JS, it opens with a double click on the file. I'll be putting the code on GitHub as I go and will add a link once it's playable."
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "kind": "personal",
+    "ru": {
       "title": "Монтажёр коротких демо из записи экрана",
       "text": "Начал делать инструмент, который из записи экрана собирает короткий ролик. Даёшь ему видео и отмечаешь несколько моментов: когда и куда приблизить картинку, какую подпись показать. Он сам плавно наводит камеру, подсвечивает клик и собирает MP4.\n\nИз одного сценария сразу получаются две версии: горизонтальная 1920x1080 и вертикальная 1080x1920 для телефона. В вертикальной на фоне размытый исходник. Сценарий пишется в обычном JSON, а чтобы не гадать с координатами, можно получить кадр с сеткой.\n\nНужно это, чтобы показать работу бота или сайта за 20 секунд без созвона. Для демо придумал CRM пекарни и нарисовал её «запись экрана» скриптом. Код буду выкладывать на GitHub по ходу работы, ссылку добавлю позже."
     },
