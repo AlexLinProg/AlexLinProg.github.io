@@ -7,6 +7,18 @@ window.DEVLOG = [
     "date": "2026-12-25",
     "kind": "personal",
     "ru": {
+      "title": "Монтажёр коротких демо из записи экрана",
+      "text": "Начал делать инструмент, который из записи экрана собирает короткий ролик. Даёшь ему видео и отмечаешь несколько моментов: когда и куда приблизить картинку, какую подпись показать. Он сам плавно наводит камеру, подсвечивает клик и собирает MP4.\n\nИз одного сценария сразу получаются две версии: горизонтальная 1920x1080 и вертикальная 1080x1920 для телефона. В вертикальной на фоне размытый исходник. Сценарий пишется в обычном JSON, а чтобы не гадать с координатами, можно получить кадр с сеткой.\n\nНужно это, чтобы показать работу бота или сайта за 20 секунд без созвона. Для демо придумал CRM пекарни и нарисовал её «запись экрана» скриптом. Код буду выкладывать на GitHub по ходу работы, ссылку добавлю позже."
+    },
+    "en": {
+      "title": "A tool for short demos from screen recordings",
+      "text": "Started a tool that turns a screen recording into a short video. You give it the recording and mark a few moments: when and where to zoom in, which caption to show. It moves the camera smoothly, highlights the click and builds an MP4.\n\nOne script gives two versions at once: horizontal 1920x1080 and vertical 1080x1920 for phones. The vertical one has a blurred copy of the source in the background. The script is plain JSON, and to avoid guessing coordinates you can get a frame with a grid on it.\n\nThe point is to show how a bot or a site works in 20 seconds without a call. For the demo I made up a bakery CRM and drew its \"screen recording\" with a script. I'll be putting the code on GitHub as I go and will add a link later."
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "kind": "personal",
+    "ru": {
       "title": "TG-bot-testkit: тесты Telegram-ботов без сети и токена",
       "text": "Надоело проверять ботов руками в телеге: написал команду, посмотрел, поправил, снова написал... А моки на каждый метод быстро превращаются в кашу. Поэтому сделал маленький фейковый Telegram Bot API для pytest.\n\nБот думает, что ходит в api.telegram.org, а на самом деле все запросы попадают в объект в памяти. В тесте пишешь от имени пользователя, ждёшь ответ бота и проверяешь его.\n\nЧто умеет:\n- getUpdates с long polling, отправка, редактирование и удаление сообщений\n- инлайн-кнопки: можно \"нажать\" кнопку прямо из теста\n- фото, документы и другие файлы\n- группы, вебхук, setMyCommands и ещё куча методов\n- ошибки как у настоящей телеги: слишком длинный текст, кривой HTML, бот заблокирован (403), 429 с retry_after\n- методы, которых нет, можно дописать прямо в тесте\n\nПодключается двумя способами: через httpx-транспорт, вообще без портов, или через локальный сервер на 127.0.0.1, тогда подходит любая библиотека. Есть примеры для aiogram, python-telegram-bot и telebot.\n\nЗависит только от httpx, 83 теста, лицензия MIT. Скоро выложу на GitHub."
     },
