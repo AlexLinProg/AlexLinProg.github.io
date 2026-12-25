@@ -7,6 +7,18 @@ window.DEVLOG = [
     "date": "2026-12-25",
     "kind": "personal",
     "ru": {
+      "title": "TG-bot-testkit: тесты Telegram-ботов без сети и токена",
+      "text": "Надоело проверять ботов руками в телеге: написал команду, посмотрел, поправил, снова написал... А моки на каждый метод быстро превращаются в кашу. Поэтому сделал маленький фейковый Telegram Bot API для pytest.\n\nБот думает, что ходит в api.telegram.org, а на самом деле все запросы попадают в объект в памяти. В тесте пишешь от имени пользователя, ждёшь ответ бота и проверяешь его.\n\nЧто умеет:\n- getUpdates с long polling, отправка, редактирование и удаление сообщений\n- инлайн-кнопки: можно \"нажать\" кнопку прямо из теста\n- фото, документы и другие файлы\n- группы, вебхук, setMyCommands и ещё куча методов\n- ошибки как у настоящей телеги: слишком длинный текст, кривой HTML, бот заблокирован (403), 429 с retry_after\n- методы, которых нет, можно дописать прямо в тесте\n\nПодключается двумя способами: через httpx-транспорт, вообще без портов, или через локальный сервер на 127.0.0.1, тогда подходит любая библиотека. Есть примеры для aiogram, python-telegram-bot и telebot.\n\nЗависит только от httpx, 83 теста, лицензия MIT. Скоро выложу на GitHub."
+    },
+    "en": {
+      "title": "TG-bot-testkit: testing Telegram bots without network or token",
+      "text": "I got tired of checking bots by hand in Telegram: send a command, look, fix, send again... And mocking every method quickly turns into a mess. So I made a small fake Telegram Bot API for pytest.\n\nThe bot thinks it talks to api.telegram.org, but all requests go to an object in memory. In a test you write as a user, wait for the bot's reply and check it.\n\nWhat it does:\n- getUpdates with long polling, sending, editing and deleting messages\n- inline buttons: you can \"press\" a button right from the test\n- photos, documents and other files\n- groups, webhook, setMyCommands and a bunch of other methods\n- errors like real Telegram: text too long, broken HTML, bot blocked (403), 429 with retry_after\n- missing methods can be added right in the test\n\nTwo ways to plug it in: an httpx transport with no ports at all, or a local server on 127.0.0.1 that works with any library. There are examples for aiogram, python-telegram-bot and telebot.\n\nOnly depends on httpx, 83 tests, MIT license. Coming to GitHub soon."
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "kind": "personal",
+    "ru": {
       "title": "subtool: чиню субтитры SRT и VTT",
       "text": "Субтитры, которые находишь в сети или получаешь от кого-то, часто чуть отстают, сделаны под другой fps или с такими длинными строками, что не влезают в плеер. Сделал маленький инструмент, который всё это правит.\n\nЧто умеет:\n- переводить srt в vtt и обратно\n- сдвигать все реплики (1.5s, -200ms или таймкодом)\n- растягивать тайминг на коэффициент или под другой fps (23.976:25)\n- синхронизировать по двум точкам, как в редакторах субтитров\n- разбивать длинные строки, а если реплика всё равно не влезает, делить её на две по времени\n- склеивать субтитры от частей одного видео\n- чинить наложения, пустые реплики и неправильный порядок\n- читать русские srt в cp1251\n\nКроме команд есть локальная веб-страница: открываешь файл, видишь таблицу реплик, правишь текст и время двойным кликом, можно смотреть субтитры поверх своего видео и отменять действия. Всё работает только на твоём компьютере, файлы никуда не уходят.\n\nБез зависимостей, только Python, 60 тестов. Сам буду пользоваться для своих роликов с титрами. Код скоро появится на GitHub."
     },
