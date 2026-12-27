@@ -4,6 +4,18 @@
 // Заказы клиентов без названия клиента ("бот записи для салона"), если нет разрешения.
 window.DEVLOG = [
   {
+    "date": "2026-12-27",
+    "kind": "news",
+    "ru": {
+      "title": "Итоги недели: 8 маленьких проектов",
+      "text": "Неделя вышла плотной, закрыл 8 небольших проектов:\n\n- мини-библиотека для очередей задач на SQLite;\n- утилита, которая чистит и раскладывает папку загрузок;\n- генератор паролей с проверкой надёжности, работает офлайн;\n- мини-движок текстовых квестов про хакинг;\n- учебная библиотека шифров и кодировок с CLI;\n- просмотрщик и конвертер субтитров SRT/VTT с правкой тайминга;\n- мини-ядро для тестов Telegram-ботов;\n- «Пещерный хакер» - учебная игра по основам безопасности.\n\nЧто в работе: продолжаю VPN-сервис и доделываю сайт на заказ."
+    },
+    "en": {
+      "title": "Week recap: 8 small projects",
+      "text": "Busy week, I finished 8 small projects:\n\n- a mini library for task queues on SQLite;\n- a tool that cleans up and sorts the downloads folder;\n- an offline password generator with a strength check;\n- a mini engine for text quests about hacking;\n- a learning library of ciphers and encodings with a CLI;\n- an SRT/VTT subtitle viewer and converter with timing fixes;\n- a mini core for testing Telegram bots;\n- \"Cave Hacker\" - a learning game about security basics.\n\nIn progress: still working on the VPN service and finishing a client website."
+    }
+  },
+  {
     "date": "2026-12-25",
     "kind": "personal",
     "ru": {
