@@ -7,6 +7,18 @@ window.DEVLOG = [
     "date": "2026-12-29",
     "kind": "personal",
     "ru": {
+      "title": "Случайные встречи для мастера",
+      "text": "В канаве у дороги лежит сгоревшая повозка. Следы ведут в лес. А что осталось в повозке?\n\nСделал rolltables, чтобы за игровым столом такие детали можно было получить одной командой. Пишешь таблицы в Markdown или YAML. Прямо в текст встречи можно вставить бросок кубиков или ссылку на другую таблицу. Так что если выпадет повозка, программа заодно определит, что в ней уцелело.\n\nДля примера собрал целый день в пути, от утренней погоды до слухов в трактире."
+    },
+    "en": {
+      "title": "Random encounters for game masters",
+      "text": "A burned wagon lies in a roadside ditch. Tracks lead into the woods. What’s left in the wagon?\n\nI built rolltables so I could get those details with one command at the game table. You write your tables in Markdown or YAML and put dice rolls or links to other tables right in the encounter text. If you roll the wagon, the tool also rolls to see what survived the fire.\n\nFor the demo, I put together a full day on the road, from the morning weather to rumors at the inn."
+    }
+  },
+  {
+    "date": "2026-12-29",
+    "kind": "personal",
+    "ru": {
       "title": "Карта связей между Markdown-заметками",
       "text": "Сделал на Python утилиту, которая собирает карту из заметок в папке. Каждая точка на карте - заметка, а линии между ними появляются там, где есть [[ссылки]].\n\nМожно найти заметку по названию и посмотреть, с чем она связана. Отдельно вывел дубликаты, заметки без связей и ссылки, для которых нашлось несколько файлов или ни одного.\n\nВся карта помещается в один HTML-файл. Его можно открыть в браузере без интернета."
     },
