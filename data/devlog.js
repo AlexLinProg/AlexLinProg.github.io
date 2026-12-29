@@ -7,6 +7,18 @@ window.DEVLOG = [
     "date": "2026-12-29",
     "kind": "personal",
     "ru": {
+      "title": "Вики для кампании D&D в одном файле",
+      "text": "Заметки по кампании у меня обычно разбросаны: NPC в одном файле, локации в другом, что было на прошлой сессии - вообще непонятно где. Сделал маленький генератор, который собирает папку Markdown-заметок в одну вики.\n\nКаждый .md - это страница, каждая папка - раздел (npc, locations, sessions или свои). На выходе один wiki.html, его можно открыть прямо за столом, без сервера и интернета.\n\nЧто умеет:\n- ссылки между страницами ставит сам: если есть страница \"Old Bram\", то первое упоминание \"Old Bram\" на других страницах становится ссылкой. Можно и вручную через [[Page]]\n- ссылка на страницу, которой ещё нет, красная, и сборка про неё напоминает\n- поиск по названиям, тегам и тексту, на \"/\" сразу начинаешь печатать\n- блок \"Упоминается в\" внизу страницы, тёмная тема, нормально выглядит на телефоне и печатается без боковой панели\n\nНаписал на Python без сторонних библиотек, свой небольшой парсер Markdown, 35 тестов. Дальше хочу сделать сборку для игроков, без заметок мастера."
+    },
+    "en": {
+      "title": "A D&D campaign wiki in one file",
+      "text": "My campaign notes are usually all over the place: NPCs in one file, locations in another, and what happened last session is anyone's guess. So I made a small generator that turns a folder of Markdown notes into one wiki.\n\nEvery .md file is a page, every folder is a section (npc, locations, sessions or your own). The result is a single wiki.html you can open right at the table, no server and no internet.\n\nWhat it does:\n- links between pages by itself: if there is a page \"Old Bram\", the first \"Old Bram\" on other pages becomes a link. You can also link by hand with [[Page]]\n- a link to a page that doesn't exist yet is red, and the build reminds you about it\n- search by titles, tags and text, press \"/\" to start typing\n- \"Mentioned in\" block at the bottom, dark theme, works on a phone and prints without the sidebar\n\nWritten in Python with no extra libraries, my own small Markdown parser, 35 tests. Next I want a build for players, without the DM notes."
+    }
+  },
+  {
+    "date": "2026-12-29",
+    "kind": "personal",
+    "ru": {
       "title": "Что осталось в истории Git?",
       "text": "Прогнал свой сканер по его же репозиторию. В текущих файлах всё чисто. А в истории нашлось два адреса почты. Один остался в старой версии теста, второй Git записал в данные автора первого коммита.\n\nДля таких проверок перед публикацией на GitHub я и сделал before-push. Он ищет токены, ключи, адреса почты и номера телефонов в рабочих файлах, в том, что уже добавлено в следующий коммит, и в истории Git.\n\nВ отчёте видно, что нашлось и где искать. Само значение туда не попадает. Всё работает локально, правила и исключения можно настроить в TOML."
     },
