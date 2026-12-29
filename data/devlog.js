@@ -4,6 +4,18 @@
 // Заказы клиентов без названия клиента ("бот записи для салона"), если нет разрешения.
 window.DEVLOG = [
   {
+    "date": "2026-12-29",
+    "kind": "personal",
+    "ru": {
+      "title": "Карта связей между Markdown-заметками",
+      "text": "Сделал на Python утилиту, которая собирает карту из заметок в папке. Каждая точка на карте - заметка, а линии между ними появляются там, где есть [[ссылки]].\n\nМожно найти заметку по названию и посмотреть, с чем она связана. Отдельно вывел дубликаты, заметки без связей и ссылки, для которых нашлось несколько файлов или ни одного.\n\nВся карта помещается в один HTML-файл. Его можно открыть в браузере без интернета."
+    },
+    "en": {
+      "title": "Mapping the links between Markdown notes",
+      "text": "I built a Python tool that turns a folder of Markdown notes into a map. Each dot is a note, and the lines between them come from [[links]].\n\nYou can search for a note by name and see what it connects to. I also added separate lists for duplicates, notes with no connections, and links that match more than one file or none at all.\n\nThe whole map fits in a single HTML file you can open offline in a browser."
+    }
+  },
+  {
     "date": "2026-12-27",
     "kind": "news",
     "ru": {
