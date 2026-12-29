@@ -7,6 +7,18 @@ window.DEVLOG = [
     "date": "2026-12-29",
     "kind": "personal",
     "ru": {
+      "title": "Что осталось в истории Git?",
+      "text": "Прогнал свой сканер по его же репозиторию. В текущих файлах всё чисто. А в истории нашлось два адреса почты. Один остался в старой версии теста, второй Git записал в данные автора первого коммита.\n\nДля таких проверок перед публикацией на GitHub я и сделал before-push. Он ищет токены, ключи, адреса почты и номера телефонов в рабочих файлах, в том, что уже добавлено в следующий коммит, и в истории Git.\n\nВ отчёте видно, что нашлось и где искать. Само значение туда не попадает. Всё работает локально, правила и исключения можно настроить в TOML."
+    },
+    "en": {
+      "title": "What’s still in the Git history?",
+      "text": "I ran my scanner on its own repository. The current files came back clean, but the history turned up two email addresses. One was in an old version of a test. Git had recorded the other in the author details of the first commit.\n\nThat’s the kind of thing I built before-push to catch before publishing on GitHub. It looks for tokens, keys, email addresses and phone numbers in working files, staged changes and Git history.\n\nThe report tells you what kind of match it found and where to look. It leaves out the value itself. Everything runs locally, and you can set up rules and exceptions in TOML."
+    }
+  },
+  {
+    "date": "2026-12-29",
+    "kind": "personal",
+    "ru": {
       "title": "Случайные встречи для мастера",
       "text": "В канаве у дороги лежит сгоревшая повозка. Следы ведут в лес. А что осталось в повозке?\n\nСделал rolltables, чтобы за игровым столом такие детали можно было получить одной командой. Пишешь таблицы в Markdown или YAML. Прямо в текст встречи можно вставить бросок кубиков или ссылку на другую таблицу. Так что если выпадет повозка, программа заодно определит, что в ней уцелело.\n\nДля примера собрал целый день в пути, от утренней погоды до слухов в трактире."
     },
